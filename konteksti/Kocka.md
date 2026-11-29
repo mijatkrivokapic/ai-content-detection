@@ -18,3 +18,4 @@ Bacanje kocke za igru. Služi za jednostavne primere koji pokazuju suštinu pojm
 - **Zelena kocka**: nameštena na jedinicu; jedinica pada sa verovatnoćom 1/2, a svaki od ostalih brojeva sa 1/10.
 - **Pravilo provere**: kocka se proglašava nameštenom ako u 10 bacanja padne bar k šestica; podrazumevano k = 4.
 - **Varalica**: igrač koji pokušava da nameštenu kocku provuče kroz proveru, na primer prepravljanjem zapisnika.
+- **Virtuelna kocka sa semenom**: program koji iz semena, broja od 1 do 1000, deterministički pravi zapisnik bacanja virtuelne poštene kocke; isto seme uvek daje isti zapisnik.
