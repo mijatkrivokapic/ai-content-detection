@@ -20,7 +20,6 @@ Snimak navodnog incidenta koji nalog „očevidac“ šalje agenciji Vidik prika
 **Agencija Vidik.** Izveštaj dopisnika sa snimkom koji posle reza prelazi sa mesta nesreće na izjavu svedoka u drugoj ulici nije vremenski nedosledan: nagla promena je promena scene. Ni kratko zamućenje kadra pri kompresiji snimka za prenos nije nedoslednost, jer je posledica legitimne obrade.
 
 ## Napomene
-- Vremenska nedoslednost je za video ono što je [[Prostorna nedoslednost|prostorna nedoslednost]] za sliku; snimak može imati obe.
 - Kada model menja lice u videu kadar po kadar, svaki kadar nastaje odvojeno, pa se boja kože, osvetljenje i ivice lica blago razlikuju od kadra do kadra. Güera i Delp zato detekciju zasnivaju na nizu kadrova: neuronska mreža izdvaja osobine svakog kadra, a rekurentna mreža uči kako se one menjaju kroz vreme.
 - Kod zvuka vremenska nedoslednost može biti nagla promena boje glasa ili šuma pozadine usred rečenice, vidljiva u [[Spektrogram|spektrogramu]].
 - Vremenska nedoslednost pokazuje da snimak nije nastao jednim neprekidnim snimanjem; da li je u pitanju generisanje ili montaža utvrđuje se dodatnom proverom.

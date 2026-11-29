@@ -23,4 +23,4 @@ Stvarna fotografija ulice snimljena je telefonom, a zatim je alatom za generativ
 - Lokalizacija je proširenje [[Detektor|detektora]]: detektor u ovoj bazi donosi binarnu odluku o celom primerku, a lokalizacija daje rezultat za svaki deo.
 - Primerak koji je samo delom dobijen iz modela nije [[Generisani sadržaj|generisani sadržaj]] u užem smislu ove baze. Lokalizacija je postupak kojim se takav primerak opisuje.
 - TruFor daje istovremeno mapu lokalizacije po pikselima i jednu ocenu za celu sliku. Ocena celog primerka iz ocena delova dobija se [[Agregacija dokaza|agregacijom dokaza]].
-- Lokalizacija se oslanja na [[Prostorna nedoslednost|prostornu]] i [[Vremenska nedoslednost|vremensku nedoslednost]], jer deo iz drugog izvora odstupa od ostatka primerka.
+- Lokalizacija se oslanja na odstupanje dela primerka od ostatka: kod slike na razliku u šumu, oštrini ili osvetljenju između delova, a kod videa i zvuka na [[Vremenska nedoslednost|vremensku nedoslednost]].
