@@ -1,6 +1,6 @@
 # Runda 3: Žig, lokalizacija i detekcija slika
 
-**Status:** obe prezentacije i uredničke ispravke objedinjene su na grani `urednici-runda-3`.
+**Status:** završena. Obe prezentacije i uredničke ispravke objedinjene su na grani `urednici-runda-3` i integrisane u `main`.
 
 ## Prezentacije
 
