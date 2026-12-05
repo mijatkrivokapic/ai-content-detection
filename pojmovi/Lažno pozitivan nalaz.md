@@ -6,7 +6,7 @@ izvor: T. Fawcett, „An introduction to ROC analysis", Pattern Recognition Lett
 # Lažno pozitivan nalaz (false positive)
 
 ## Definicija
-Lažno pozitivan nalaz je odluka [[Detektor|detektora]] da je primerak [[Generisani sadržaj|generisan]], doneta za primerak koji nije generisan. Nastaje kada ocena ljudskog primerka pređe [[Prag odluke|prag odluke]].
+Lažno pozitivan nalaz je odluka [[Detektor|detektora]] da je primerak [[Generisani sadržaj|generisan]], doneta za primerak koji nije generisan.
 
 ## Jednostavan primer
 Pravilo provere kaže da je kocka nameštena ako u 10 bacanja padnu bar 4 šestice. Crvena kocka je poštena, ali u 10 bacanja slučajno padne 5 šestica, pa je pravilo proglasi nameštenom. To je lažno pozitivan nalaz.
@@ -21,5 +21,5 @@ Dopisnik agencije Vidik pošalje noćnu, mutnu fotografiju saobraćajne nesreće
 
 ## Napomene
 - „Pozitivan“ znači „označen kao generisan“, a ne „dobar“. Pozitivna klasa je generisani sadržaj.
-- Pomeranje praga naviše smanjuje broj lažno pozitivnih nalaza, ali povećava broj [[Lažno negativan nalaz|lažno negativnih nalaza]].
+- Kada visoka ocena znači generisan sadržaj, podizanje [[Prag odluke|praga odluke]] može smanjiti broj lažno pozitivnih nalaza, ali i povećati broj [[Lažno negativan nalaz|lažno negativnih nalaza]]. Kada niska ocena znači generisan sadržaj, kao kod perpleksnosti, smer je obrnut.
 - U agenciji je lažno pozitivan nalaz po pravilu skuplja greška od lažno negativnog, jer pogađa konkretnu osobu i odnos agencije sa izvorima.
