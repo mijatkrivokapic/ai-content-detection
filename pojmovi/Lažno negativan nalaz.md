@@ -6,13 +6,13 @@ izvor: T. Fawcett, „An introduction to ROC analysis", Pattern Recognition Lett
 # Lažno negativan nalaz (false negative)
 
 ## Definicija
-Lažno negativan nalaz je odluka [[Detektor|detektora]] da primerak nije [[Generisani sadržaj|generisan]], doneta za primerak koji jeste generisan. Nastaje kada ocena generisanog primerka ostane ispod [[Prag odluke|praga odluke]].
+Lažno negativan nalaz je odluka [[Detektor|detektora]] da primerak nije [[Generisani sadržaj|generisan]], doneta za primerak koji jeste generisan.
 
 ## Jednostavan primer
 Pravilo provere kaže da je kocka nameštena ako u 10 bacanja padnu bar 4 šestice. Plava kocka je nameštena, ali u 10 bacanja padnu samo 3 šestice, pa je pravilo proglasi poštenom. To je lažno negativan nalaz.
 
 ## Primer
-Opis događaja koji je nalog „očevidac“ poslao uz snimak incidenta napisao je jezički model. Detektor koji agencija koristi dodeli mu ocenu ispod praga, pa tekst prođe kao ljudski i redakcija ga objavi kao svedočenje očevica.
+Opis događaja koji je nalog „očevidac“ poslao uz snimak incidenta napisao je jezički model. Detektor za tekst agencije izračuna [[Perpleksnost|perpleksnost]] iznad [[Prag odluke|praga odluke]]. Pošto ovaj detektor označava kao generisane tekstove sa perpleksnošću ispod praga, opis prođe kao ljudski i redakcija ga objavi kao svedočenje očevica.
 
 ## Kontraprimer
 **Kocka.** Crvena, poštena kocka koju pravilo proglasi poštenom nije lažno negativan nalaz, nego tačan nalaz.
