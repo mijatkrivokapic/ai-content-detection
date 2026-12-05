@@ -15,7 +15,7 @@ Iz zapisnika stvarnih bacanja poštene kocke model je naučio da u 60 bacanja sv
 Po uzoru na detektor ZED, model je naučio da predviđa svaki piksel fotografije iz okolnih piksela, na fotografijama iz arhive primljenih fotografija. Ocena fotografije je razlika između stvarne cene njenog kodiranja tim modelom i cene koju model za takvu fotografiju očekuje. Fotografija poplave naloga „očevidac“ za model je „iznenađujuća“, iako pri treniranju tog modela nije korišćena nijedna fotografija iz modela slika iz teksta.
 
 ## Kontraprimer
-**Agencija Vidik.** Detektor fotografija agencije nije jednoklasni, jer je treniran i na 40 000 generisanih fotografija ([[Naučeni detektor]]).
+**Agencija Vidik.** Detektor fotografija A agencije nije jednoklasni, jer je treniran i na 40 000 generisanih fotografija ([[Naučeni detektor]]).
 
 ## Napomene
 - Pošto ne uči tragove nijednog generatora, jednoklasni detektor nema [[Neviđeni generator|neviđene generatore]] u smislu te beleške.

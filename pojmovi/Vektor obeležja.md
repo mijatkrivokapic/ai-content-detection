@@ -12,7 +12,7 @@ Vektor obeležja primerka je niz brojeva fiksne dužine, izračunat iz primerka,
 Iz zapisnika od 60 bacanja dobija se vektor (broj jedinica, broj dvojki, …, broj šestica), dužine 6. Zapisnik „6,1,6,…“ i zapisnik sa istim brojevima u drugom redosledu daju isti vektor. Klasifikator iz beleške [[Naučeni detektor]] radi upravo na ovom vektoru.
 
 ## Primer
-Detektor fotografija agencije Vidik fotografiju od 1024×1024 piksela, odnosno oko 3 miliona brojeva, prvo pretvara u vektor od 2048 brojeva. Tek iz tog vektora klasifikator računa ocenu od 0 do 1. Fotografija poplave naloga „očevidac“ i fotografija iz arhive imaju vektore iste dužine, iako se razlikuju po sadržaju.
+Detektor fotografija A agencije Vidik fotografiju od 1024×1024 piksela, odnosno oko 3 miliona brojeva, prvo pretvara u vektor od 2048 brojeva. Tek iz tog vektora klasifikator računa ocenu od 0 do 1. Fotografija poplave naloga „očevidac“ i fotografija iz arhive imaju vektore iste dužine, iako se razlikuju po sadržaju.
 
 ## Kontraprimer
 **Kocka.** Sam zapisnik nije vektor obeležja u smislu ove beleške: zapisnik od 60 i zapisnik od 600 bacanja imaju različit broj vrednosti, pa ih isti klasifikator ne može primiti.

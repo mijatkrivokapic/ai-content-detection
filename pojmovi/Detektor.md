@@ -12,7 +12,7 @@ Detektor je algoritam koji primerku sadržaja dodeljuje ocenu (score) i na osnov
 Detektor prima zapisnik od 60 bacanja i treba da odluči da li su to stvarna bacanja poštene kocke ili zapisnik dobijen uzorkovanjem iz modela kocke sa θ = 1/2. Ocena je broj šestica u zapisniku. Kada ih je više od 20, detektor proglašava zapisnik generisanim.
 
 ## Primer
-Svaka fotografija koja stigne preko prijemnog portala agencije Vidik prolazi kroz detektor fotografija. On joj dodeljuje ocenu od 0 do 1, a fotografije sa ocenom iznad 0,5 proglašava generisanim. Fotografija poplave naloga „očevidac“ dobija ocenu 0,93 i ne ide u objavu bez dodatne provere.
+Svaka fotografija koja stigne preko prijemnog portala agencije Vidik prolazi kroz detektor fotografija A. On joj dodeljuje ocenu od 0 do 1, a fotografije sa ocenom iznad 0,5 proglašava generisanim. Fotografija poplave naloga „očevidac“ dobija ocenu 0,93 i ne ide u objavu bez dodatne provere.
 
 ## Kontraprimer
 **Kocka.** Program koji iz zapisnika samo računa broj šestica nije detektor: daje ocenu, ali ništa ne odlučuje.

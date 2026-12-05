@@ -12,7 +12,7 @@ Ekstraktor obeležja je funkcija koja primerku dodeljuje [[Vektor obeležja|vekt
 Program koji iz zapisnika bacanja broji koliko je puta pao svaki broj je ručno zadat ekstraktor obeležja: zapisniku dodeljuje vektor dužine 6. Kao što kaže beleška [[Detektor]], takav program nije detektor, jer ništa ne odlučuje. On samo priprema ulaz klasifikatoru.
 
 ## Primer
-Detektor fotografija agencije Vidik ima dva dela. Prvi je konvoluciona neuronska mreža ResNet-50 bez poslednjeg sloja, koja fotografiji dodeljuje vektor od 2048 brojeva; to je ekstraktor obeležja. Drugi je linearni klasifikator, koji iz tog vektora računa ocenu. Oba dela su trenirana zajedno, na fotografijama označenim kao generisane ili negenerisane, pa je ekstraktor naučen: niko nije propisao koja svojstva fotografije treba da meri.
+Detektor fotografija A agencije Vidik ima dva dela. Prvi je konvoluciona neuronska mreža ResNet-50 bez poslednjeg sloja, koja fotografiji dodeljuje vektor od 2048 brojeva; to je ekstraktor obeležja. Drugi je linearni klasifikator, koji iz tog vektora računa ocenu. Oba dela su trenirana zajedno, na fotografijama označenim kao generisane ili negenerisane, pa je ekstraktor naučen: niko nije propisao koja svojstva fotografije treba da meri.
 
 ## Kontraprimer
 **Agencija Vidik.** Linearni klasifikator detektora fotografija nije ekstraktor obeležja: njegov izlaz je ocena, jedan broj na osnovu kog se odlučuje, a ne opis primerka za dalju obradu.

@@ -21,4 +21,4 @@ Fotografija poplave naloga „očevidac“ i jedna fotografija iz arhive primlje
 - Ocena može biti sama greška rekonstrukcije, kao kod AEROBLADE, ili izlaz klasifikatora treniranog nad mapom greške po pikselima, kao kod DIRE.
 - Najbolje radi kada se za rekonstrukciju koristi baš model koji je primerak napravio. AEROBLADE zato računa grešku sa nekoliko autoenkodera različitih modela i uzima najmanju.
 - Jednostavne slike, na primer vedro nebo ili logo, rekonstruišu se dobro bez obzira na poreklo, što daje [[Lažno pozitivan nalaz|lažno pozitivne nalaze]].
-- Kod difuzionog modela rekonstrukcija se dobija [[Inverzija difuzionog modela|inverzijom]] i ponovnim generisanjem.
+- Kod detektora DIRE rekonstrukcija se dobija [[Inverzija difuzionog modela|inverzijom difuzionog modela]] i ponovnim generisanjem. AEROBLADE koristi enkoder i dekoder autoenkodera, bez tog postupka inverzije.

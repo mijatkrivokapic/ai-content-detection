@@ -12,7 +12,7 @@ Augmentacija podataka je proširivanje trening skupa izmenjenim kopijama trenira
 Za treniranje klasifikatora iz beleške [[Naučeni detektor]] svaki zapisnik dobija i kopiju u kojoj je 5% brojeva slučajno pogrešno prepisano. Kopija zapisnika poštene kocke i dalje je označena kao poštena, a kopija zapisnika nameštene kao nameštena. Klasifikator tako uči da odluka ne sme da zavisi od nekoliko pogrešno prepisanih brojeva.
 
 ## Primer
-Fotografije sa društvenih mreža stižu u agenciju Vidik smanjene i kompresovane. Zato se pri treniranju detektora fotografija svaka trenirajuća fotografija sa verovatnoćom 1/2 zamućuje i sa verovatnoćom 1/2 kompresuje JPEG-om slučajno izabranog kvaliteta. Generisana fotografija posle kompresije ostaje generisana, pa joj oznaka ostaje ista. Detektor tako i na kompresovanim fotografijama zadržava veći deo [[Stopa otkrivanja|stope otkrivanja]].
+Fotografije sa društvenih mreža stižu u agenciju Vidik smanjene i kompresovane. Zato se pri treniranju detektora fotografija A svaka trenirajuća fotografija sa verovatnoćom 1/2 zamućuje i sa verovatnoćom 1/2 kompresuje JPEG-om slučajno izabranog kvaliteta. Generisana fotografija posle kompresije ostaje generisana, pa joj oznaka ostaje ista. Detektor tako i na kompresovanim fotografijama zadržava veći deo [[Stopa otkrivanja|stope otkrivanja]].
 
 ## Kontraprimer
 **Agencija Vidik.** Dodavanje 5 000 novih fotografija napravljenih modelom slika iz teksta u trening skup nije augmentacija: to su novi primerci, a ne izmenjene kopije postojećih.

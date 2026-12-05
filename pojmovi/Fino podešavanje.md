@@ -12,7 +12,7 @@ Fino podešavanje je nastavak treniranja [[Prednaučeni model|prednaučenog mode
 Procenjivač θ iz beleške [[Prednaučeni model]] dotrenira se na zapisnicima označenim kao stvarni ili generisani. Posle toga više ne procenjuje samo verovatnoću šestice, nego i ono što razlikuje generisane zapisnike u trening skupu, na primer neobičan redosled ishoda.
 
 ## Primer
-Prva verzija detektora fotografija agencije Vidik je fino podešen ResNet-50. Mreža je prvo trenirana na skupu ImageNet, a zatim je cela, zajedno sa linearnim klasifikatorom, dotrenirana na arhivi primljenih fotografija i na 40 000 generisanih fotografija. Posle toga njen ekstraktor više ne opisuje predmete na fotografiji, nego tragove po kojima se te generisane fotografije razlikuju od arhive.
+Detektor fotografija A agencije Vidik je fino podešen ResNet-50. Mreža je prvo trenirana na skupu ImageNet, a zatim je cela, zajedno sa linearnim klasifikatorom, dotrenirana na arhivi primljenih fotografija i na 40 000 generisanih fotografija. Posle toga njen ekstraktor više ne opisuje predmete na fotografiji, nego tragove po kojima se te generisane fotografije razlikuju od arhive.
 
 ## Kontraprimer
 **Agencija Vidik.** Detektor sa zamrznutim ekstraktorom modela CLIP nije fino podešen, jer se trenira samo linearni klasifikator ([[Linearna sonda]]).

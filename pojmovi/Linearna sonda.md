@@ -12,10 +12,10 @@ Linearna sonda je linearni klasifikator treniran nad [[Vektor obeležja|vektorim
 Procenjivač θ iz beleške [[Prednaučeni model]] ostaje kakav jeste. Na označenim zapisnicima trenira se samo pravilo „zapisnik je generisan ako je procena θ veća od praga“, odnosno samo jedna težina i jedan pomeraj.
 
 ## Primer
-Druga verzija detektora fotografija agencije Vidik koristi deo modela CLIP koji obrađuje slike ([[Vizuelno-jezički model]]) kao ekstraktor sa 768 obeležja. Ekstraktor se ne menja. Trenira se samo 768 težina i jedan pomeraj, na arhivi primljenih fotografija i na licima iz modela lica. Prema Ojha i dr. (2023), takav detektor fotografije iz difuzionih modela prepoznaje znatno bolje od detektora čiji je ceo ekstraktor treniran na licima iz GAN-a, iako nijedan primerak difuzionog modela nije video.
+Detektor fotografija B agencije Vidik koristi deo modela CLIP koji obrađuje slike ([[Vizuelno-jezički model]]) kao ekstraktor sa 768 obeležja. Ekstraktor se ne menja. Trenira se samo 768 težina i jedan pomeraj, na arhivi primljenih fotografija i na licima iz modela lica. Prema Ojha i dr. (2023), takav detektor fotografije iz difuzionih modela prepoznaje znatno bolje od detektora čiji je ceo ekstraktor treniran na licima iz GAN-a, iako nijedan primerak difuzionog modela nije video.
 
 ## Kontraprimer
-**Agencija Vidik.** Prva verzija detektora fotografija, ResNet-50 iz beleške [[Ekstraktor obeležja]], nije linearna sonda, iako se završava linearnim klasifikatorom: tokom treniranja menjao se i ekstraktor ([[Fino podešavanje]]).
+**Agencija Vidik.** Detektor fotografija A, ResNet-50 iz beleške [[Ekstraktor obeležja]], nije linearna sonda, iako se završava linearnim klasifikatorom: tokom treniranja menjao se i ekstraktor ([[Fino podešavanje]]).
 
 ## Napomene
 - Sonda ima malo parametara, pa se trenira brzo i na malom trening skupu.

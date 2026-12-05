@@ -12,7 +12,7 @@ Naučeni detektor je [[Detektor|detektor]] čiju ocenu daje klasifikator trenira
 Klasifikator iz broja pojavljivanja svakog broja u zapisniku računa ocenu. Treniran je na 1000 zapisnika od 60 bacanja, označenih kao stvarna bacanja poštene kocke ili kao zapisnici dobijeni iz modela kocke sa θ = 1/2. Sam je „otkrio“ da je broj šestica najvažniji.
 
 ## Primer
-Detektor fotografija agencije Vidik je naučeni detektor. Treniran je na arhivi od 40 000 primljenih fotografija, označenih kao negenerisane, i na 40 000 fotografija koje su modelom lica i modelom slika iz teksta generisane za tu svrhu.
+Detektor fotografija A agencije Vidik je naučeni detektor. Treniran je na arhivi od 40 000 primljenih fotografija, označenih kao negenerisane, i na 40 000 fotografija koje su modelom lica i modelom slika iz teksta generisane za tu svrhu. Detektor fotografija B je takođe naučeni detektor, ali njegov trening skup generisanih fotografija sadrži samo lica iz modela lica, bez fotografija iz modela slika iz teksta.
 
 ## Kontraprimer
 **Kocka.** Detektor iz beleške [[Detektor]], kome je prag od 20 šestica izabran napamet, nije naučen.
