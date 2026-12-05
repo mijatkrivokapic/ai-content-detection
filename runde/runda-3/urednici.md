@@ -5,7 +5,7 @@ urednik: Stefan Oluic
 ---
 # Urednički pregled, runda 3
 
-Runda ima dve prezentacije: žig, tragove i lokalizaciju sadržaja (1), i metode detekcije slika (2). Pregled obuhvata [PR #8](https://github.com/mijatkrivokapic/ai-content-detection/pull/8) i [PR #9](https://github.com/mijatkrivokapic/ai-content-detection/pull/9). Ispravke su raspoređene na njihove grane; ovim pregledom PR-ovi nisu spojeni na `main`.
+Runda ima dve prezentacije: žig, tragove i lokalizaciju sadržaja (1), i metode detekcije slika (2). Pregled obuhvata [PR #8](https://github.com/mijatkrivokapic/ai-content-detection/pull/8) i [PR #9](https://github.com/mijatkrivokapic/ai-content-detection/pull/9). Obe prezentacije sa uredničkim ispravkama spojene su na granu `urednici-runda-3`.
 
 ## Veze sa postojećom bazom
 
@@ -25,4 +25,4 @@ Runda ima dve prezentacije: žig, tragove i lokalizaciju sadržaja (1), i metode
 
 ## Otvorena pitanja
 
-Zasebna definicija delimično generisanog primerka ostaje otvorena; lokalizacija je sada obrađena. Ostala pitanja vode se u `_meta/odluke.md`. Integracija oba PR-a na `main` ostaje poseban korak.
+Zasebna definicija delimično generisanog primerka ostaje otvorena; lokalizacija je sada obrađena. Ostala pitanja vode se u `_meta/odluke.md`.
