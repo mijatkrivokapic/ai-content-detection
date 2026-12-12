@@ -24,6 +24,7 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 - piksel, kanal boje
 - sadržaj (tekst, slika, audio, video)
 - standardna devijacija
+- sigmoida (logistička funkcija)
 
 ## Konvencije
 - Termin **primerak** (sample, instance) označava jednu jedinicu sadržaja (tekst, slika, audio ili video zapis). Termin „primer“ se ne koristi u tom značenju, jer je rezervisan za odeljak Primer u beleškama.
@@ -74,6 +75,8 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 
 - 2026-12-05 (uredničke ispravke, runda 3): U belešci Agregacija dokaza kontraprimer se zasniva na jednom bacanju, a ne na bloku; razjašnjeno je da su i zbir i maksimum oblici agregacije. Zadržani su opšti jednostavni primeri prezentacije 1 kao navedeni izuzeci. Otvoreno pitanje o delimično generisanom sadržaju ažurirano je jer je postupak lokalizacije sada obrađen.
 - 2026-12-05 (urednici, runda 3): Obe prezentacije sa ispravkama iz PR-ova #8 i #9 objedinjene su na grani `urednici-runda-3` i integrisane u `main`. Usklađeni su primeri detektora fotografija A i B, smer praga u beleškama o greškama i razlika između rekonstrukcije kod AEROBLADE i DIRE; uklonjeni su neprecizni „zero-shot“ aliasi. Dodati su pregled runde i urednički izveštaj.
+- 2026-12-06: Prezentacija 1 (runda 4) dodala je pojmove: Teorija dualnog procesa, System 1 model, Jednoprolazno zaključivanje, Glava za odluku, Kalibracija, Enkoderski model, Kontrastivni model, Model nagrade, Destilacija znanja i Kaskada. Koristi se značenje termina System 1 iz rada Roitman (arXiv:2610.33775): svaki veliki jezički model koji piše token po token je System 2, a ne značenje iz rada Li i dr. (arXiv:2502.17419), po kome je običan jezički model System 1. Termin „System 1 model“ se ne prevodi. Enkoderski model (transformer koji čita ceo ulaz) je zaseban pojam od pojma Enkoder iz runde 1. Kaskada je proširenje praga odluke sa dva praga, najavljeno u belešci Prag odluke. Kontekst Novinska agencija Vidik dopunjen je modelom nagrade uz koji je doteran jezički model naloga „očevidac“. Primeri sa destilacijom iz DIRE-a i kaskadom detektora fotografija su ilustrativni i nisu upisani u kontekst.
+- 2026-12-11 (revizija, runda 4, prezentacija 1): Kontraprimer beleške Kaskada više ne naziva glasanje dva detektora agregacijom dokaza, jer se agregacija dokaza u bazi odnosi na delove jednog primerka, a ne na više detektora nad celim primerkom. Definicija System 1 modela umesto „ocene na ograničenoj skali“ kaže „jednu ocenu“, da bi obuhvatila model nagrade i detektor zasnovan na perpleksnosti; glava za odluku može da da i jednu ocenu. Destilacija i fino podešavanje razlikuju se po izvoru oznaka i ne isključuju se. Dodat je pretpostavljeni pojam sigmoida. Primer u belešci Kalibracija loše ocene mutnih fotografija navodi kao znak loše kalibracije, a ne kao utvrđen uzrok.
 
 ## Otvorena pitanja
 - Pohlepni izbor: beleška [[Uzorkovanje]] ga tumači kao granični slučaj uzorkovanja, a beleška [[Strategija izbora tokena]] kaže da nije uzorkovanje. Treba usvojiti jedno tumačenje.
