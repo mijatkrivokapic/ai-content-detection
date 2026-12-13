@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL, fileURLToPath } from 'node:url';
-import { slides, sources, concepts, paperResults } from './sadrzaj.mjs';
+import { slides, sources, concepts, imageResults } from './sadrzaj.mjs';
 
 process.on('uncaughtException', error => {
  console.error(error.message);
@@ -65,17 +65,22 @@ function grid(s,x,y,values,n=4,sz=32,delta=false) {
   cell.text.style={typeface:FONT,fontSize:'11.5pt',color:delta?C.blue:(shade<140?C.white:C.ink),alignment:'center',verticalAlignment:'middle',insets:0};
  });
 }
-function footerFor(d) {
- if(d.visual==='synthid')return 'Izvori: autorski README UnMarker, Google SynthID; IEEE Spectrum, dopuna 15.08.2025';
- if(d.visual==='results')return 'Izvor: Kassis i Hengartner, UnMarker, tabela 2, red CHL. Po 100 slika za svaku šemu, pragovi prema radu';
- if(d.visual==='perceptual')return 'Izvori: Zhang i dr., CVPR 2018; Kassis i Hengartner, UnMarker, odeljci 5.1 i 6.1';
- if(d.visual==='edges')return 'Izvori: Tomasi i Manduchi, ICCV 1998; Kassis i Hengartner, UnMarker, odeljak 5.2';
- if(d.visual==='pool')return 'Izvori: Goodfellow i dr., Deep Learning, 9.3; Kassis i Hengartner, UnMarker, 5.2.4. Prikaz 2×2 je ilustracija';
- if(d.visual==='handoff')return 'Osnova: Danilo Drobnjak, runda 4, prezentacija 2; Gowal i dr., SynthID-Image, odeljak 6';
- if(d.visual==='perturbation')return 'Izvori: NIST AI 100-2e2025, odeljak 2.2; Kassis i Hengartner, UnMarker, odeljak 5';
- if(d.visual==='vidik')return 'Izvori: kontekst Novinska agencija Vidik; Gowal i dr., SynthID-Image, odeljci 6 i 7';
- return 'Izvor: A. Kassis i U. Hengartner, UnMarker: A Universal Attack on Defensive Image Watermarking, IEEE S&P 2025';
-}
+const shortSources={
+ eth:'Jovanović, Gloaguen i Vechev, ETH SRI Lab 2024, odeljak 4',
+ dipper:'Krishna i dr., DIPPER, NeurIPS 2023',
+ semantic:'Wieting i dr., EMNLP 2022',
+ faithful:'Maynez i dr., ACL 2020',
+ text:'Dathathri i dr., SynthID-Text, Nature 2024',
+ paper:'Kassis i Hengartner, UnMarker, IEEE S&P 2025',
+ repo:'autorski repozitorijum UnMarker, SynthID',
+ dispute:'IEEE Spectrum, dopuna 15.08.2025',
+ marknull:'Cao i dr., MarkNull, USENIX Security 2026, tabela 4',
+ lpips:'Zhang i dr., LPIPS, CVPR 2018',
+ edges:'Tomasi i Manduchi, ICCV 1998',
+ google:'Gowal i dr., SynthID-Image, 2025',
+ previous:'Danilo Drobnjak, runda 4, prezentacija 2',
+};
+function footerFor(d){ return 'Izvori: '+d.sourceKeys.map(k=>shortSources[k]).join('. '); }
 const master=p.masters.add('Bela osnova, plavi akcenti');master.background.fill=C.white;
 addSlideNumber(master,{position:{left:1213,top:680,width:31,height:20},style:{typeface:FONT,fontSize:'10.5pt',color:C.muted,alignment:'right',insets:0}});
 const layout=p.layouts.add('Naslov i izvor');layout.setParentLayoutId(master.id);
@@ -100,144 +105,142 @@ function base(d) {
  return s;
 }
 
+
 for (const d of slides) {
  let s;
  if(d.visual==='cover'){
   s=p.slides.add();s.background.fill=C.navy;
   text(s,'Section kicker','BAZA ZNANJA, DETEKCIJA AI-GENERISANOG SADRŽAJA',86,145,1100,35,12,C.line,true);
-  text(s,'Title','Kako je napadnut\nSynthID',86,218,1100,184,44,C.white,true);
-  text(s,'Subtitle',d.subtitle,86,435,1070,90,21,C.white);
+  text(s,'Title','Zaobilaženje SynthID-a\nu tekstu i slikama',86,218,1100,184,44,C.white,true);
+  text(s,'Subtitle',d.subtitle,86,435,1070,105,21,C.white);
   text(s,'Autor','Stefan Oluic',86,602,1080,30,16,C.white);
   text(s,'Kurs','Zaštita i oporavak softverskih sistema, runda 4, prezentacija 3',86,642,1110,28,12,C.line);
  } else s=base(d);
  switch(d.visual){
- case 'handoff': {
-  const a=node(s,'Fotografija sa\npotvrđenim žigom',663,265,155,108);
-  const b=node(s,'Ciljana obrada\nradne kopije',858,265,155,108,C.blue,C.blue,C.white);
-  const c=node(s,'Ponovna\nprovera',1053,265,141,108);
-  arrow(s,a,b);arrow(s,b,c);text(s,'Objašnjenje dijagrama','Ista prepoznatljiva scena, moguć drugačiji nalaz žiga',672,433,510,66,17,C.muted);break;
- }
- case 'map': {
-  const groups=[['PRETNJA',['1  Univerzalni napad na žig','2  Napad bez upita']],['SIGNAL I PROMENA',['3  Semantički žig','4  Adverzarijalna perturbacija']],['CILJEVI OPTIMIZACIJE',['5  Perceptivno rastojanje','6  Spektralni gubitak']],['OBRADA SLIKE',['7  Optimizabilni filter','8  Očuvanje ivica','9  Usrednjavanje po blokovima']]];
-  const boxes=[];
-  groups.forEach(([h,items],i)=>{
-   const x=64+i*295;boxes.push(rect(s,h,x,202,265,270));panelHeading(s,h,x+16,222,233,12);
-   items.forEach((v,j)=>text(s,'Novi pojam',v,x+16,278+j*65,233,60,16));
-  });for(let i=0;i<3;i++)arrow(s,boxes[i],boxes[i+1]);
-  const out=node(s,'10  Stopa uspeha napada',445,535,390,65,C.blue,C.blue,C.white,18);arrow(s,boxes[2],out,'bottom','top');
-  text(s,'Predznanje','Predznanje: vodeni žig, frekvencijski domen, naučeni žig, detektor i prag odluke',64,625,1152,32,14,C.muted);break;
- }
- case 'universal': {
-  const inputs=[0,1,2].map(i=>node(s,`Slika sa\nžigom ${i+1}`,665,215+i*100,135,70));
-  const mid=node(s,'Isti postupak\nUnMarker',850,305,170,90,C.blue,C.blue,C.white);
-  const out=node(s,'Obrađene\nkopije',1070,305,125,90);
-  inputs.forEach(a=>arrow(s,a,mid));arrow(s,mid,out);text(s,'Razgraničenje','Izmene se traže za svaku sliku posebno',670,505,510,35,15,C.muted);break;
+ case 'handoff2': {
+  panelHeading(s,'TEKST O NEVREMENU',64,190,550,14);
+  text(s,'Referentni izveštaj','„U Čačku je nevreme\noborilo tri stabla.“',64,246,550,100,26);
+  const a=node(s,'Izveštaj sa žigom',64,402,235,70);
+  const b=node(s,'Preformulisanje',355,402,235,70,C.blue,C.blue,C.white);arrow(s,a,b);
+  panelHeading(s,'FOTOGRAFIJA DRVEĆA I AUTOMOBILA',665,190,550,14);
+  text(s,'Referentna fotografija','Čuvamo početnu fotografiju\nsa potvrđenim žigom.',665,246,550,100,25);
+  const c=node(s,'Fotografija sa žigom',665,402,235,70);
+  const e=node(s,'UnMarker',956,402,260,70,C.blue,C.blue,C.white);arrow(s,c,e);
+  text(s,'Oznaka primera','Ilustrativan ogled agencije Vidik',64,523,1152,36,15,C.muted);break;
  }
  case 'query': {
-  const a=node(s,'Početna\nslika',661,241,138,78);const b=node(s,'Lokalna\noptimizacija',844,241,160,78,C.blue,C.blue,C.white);const c=node(s,'Konačni\nkandidat',1049,241,143,78);
-  arrow(s,a,b);arrow(s,b,c);
-  const detector=node(s,'Ciljni detektor',981,425,210,70,C.white,C.blue,C.blue);arrow(s,c,detector,'bottom','top',true);
-  text(s,'Faza evaluacije','Tek posle završetka\nmerimo uspeh',663,419,270,79,17,C.muted);
-  text(s,'Ograničenje pristupa','Bez povratne informacije detektora tokom pretrage',661,348,530,56,15,C.orange);break;
+  const a=node(s,'Početni\nsadržaj',661,241,138,78);const b=node(s,'Parafraza\nili obrada',844,241,160,78,C.blue,C.blue,C.white);
+  const c=node(s,'Konačni\nkandidat',1049,241,143,78);arrow(s,a,b);arrow(s,b,c);
+  text(s,'Bez povratne informacije','Tokom obrade nema odgovora detektora',662,351,515,54,15,C.orange);
+  const detector=node(s,'Ciljni detektor',981,438,210,70,C.white,C.blue,C.blue);arrow(s,c,detector,'bottom','top',true);
+  text(s,'Završna evaluacija','Posle obrade\nmerimo rezultat',663,442,270,79,17,C.muted);break;
  }
- case 'semantic': {
-  panelHeading(s,'SITNI DETALJI',664,208,510,13);wave(s,668,248,500,66,10,20);rule(s,668,281,500,C.line,.8);
-  panelHeading(s,'SPORIJE PROMENE STRUKTURE',664,352,510,13);wave(s,668,398,500,72,2,28);
-  text(s,'Opseg ilustracije','Ilustracija podele iz rada. Nije prikaz tajnog SynthID signala.',664,495,520,45,14,C.muted);break;
+ case 'paraphrase': {
+  panelHeading(s,'IZVOR',665,207,520,13);
+  text(s,'Tekst pre parafraziranja','U Čačku je nevreme\noborilo tri stabla.',665,249,520,88,23);
+  rule(s,665,358,525);
+  panelHeading(s,'PREFORMULISANA VERZIJA',665,383,520,13);
+  text(s,'Tekst posle parafraziranja','Tri stabla pala su usled\nnevremena u Čačku.',665,425,520,88,23,C.blue);break;
  }
- case 'perturbation': {
-  const values=Array.from({length:16},(_,i)=>i%4<2?65+i*2:190-i);
-  const delta=values.map((_,i)=>i%3-1);
-  grid(s,658,273,values,4,32);grid(s,859,273,delta,4,32,true);grid(s,1060,273,values.map((v,i)=>v+delta[i]),4,32);
-  text(s,'Početni uzorak','Početna',658,220,128,40,18,C.blue,true,'center');text(s,'Promena uzorka','Promena',859,220,128,40,18,C.blue,true,'center');text(s,'Konačni uzorak','Rezultat',1060,220,128,40,18,C.blue,true,'center');
-  text(s,'Operacija','+',804,312,45,50,28,C.muted);text(s,'Operacija','=',1004,312,45,50,28,C.muted);
-  text(s,'Ilustracija piksela','Ilustrativni brojevi piksela. Cilj promene određuje napad.',664,463,520,63,16,C.muted);break;
+ case 'paraphraser': {
+  const a=node(s,'Generator\nLlama2-7B\nsa žigom',661,227,160,108);
+  const b=node(s,'Parafrazer\nDIPPER-11B',847,227,160,108,C.blue,C.blue,C.white);
+  const c=node(s,'Provera\nSynthID-Text',1033,227,160,108);arrow(s,a,b);arrow(s,b,c);
+  panelHeading(s,'ISTRAŽIVAČKO PODEŠAVANJE',665,390,520,13);
+  text(s,'Obuhvat lokalnog modela','Lokalni generator i detektor\nsa odgovarajućim ključem',665,434,520,87,21);break;
+ }
+ case 'contexts': {
+  panelHeading(s,'PRE PREFORMULISANJA',64,191,550,14);
+  text(s,'Prethodne reči','Drvo je palo na',64,261,550,60,28);
+  text(s,'Ocenjivana reč','kuću',64,340,550,65,34,C.blue,true);
+  panelHeading(s,'POSLE PREFORMULISANJA',665,191,550,14);
+  text(s,'Nove prethodne reči','U nevremenu je na',665,261,550,60,28);
+  text(s,'Ista ocenjena reč','kuću',665,340,550,65,34,C.blue,true);
+  text(s,'Nastavak rečenice','palo drvo',665,399,550,28,17,C.muted);
+  rule(s,64,432,1152);
+  text(s,'Posledica promene konteksta','Detektor može izračunati druge g-vrednosti\nza istu reč u promenjenom kontekstu',64,465,1152,82,23);
+  break;
+ }
+ case 'semanticText': {
+  const a=node(s,'Nevreme je oborilo\nstabla u Čačku.',665,221,525,93);
+  const b=node(s,'U Čačku su stabla pala\nzbog nevremena.',665,369,525,93,C.white,C.blue,C.blue);arrow(s,a,b,'bottom','top');
+  text(s,'Blisko značenje','Različita formulacija, blisko značenje',665,496,525,40,17,C.muted);break;
+ }
+ case 'faithfulness': {
+  panelHeading(s,'PROVERA PREMA IZVORNIKU',665,208,520,13);
+  [['Mesto','Čačak'],['Broj','tri stabla'],['Uzrok','nevreme']].forEach(([k,v],i)=>{text(s,'Proveravana informacija',k,665,261+i*69,180,38,18,C.muted);text(s,'Vrednost iz izvora',v,865,261+i*69,321,38,21,C.blue,true);});
+  text(s,'Neusaglašen broj','„Pet stabala“ menja podatak iz izvora',665,492,525,44,17,C.orange);break;
+ }
+ case 'textResults': {
+  panelHeading(s,'PRIJAVLJEN USPEH PREFORMULISANJA',64,190,545,12);
+  text(s,'Uspeh prema ETH izveštaju','>90%',64,238,545,115,68,C.blue,true);
+  text(s,'Uslovi uspeha','Dobra parafraza i negativan nalaz\npri ciljnoj stopi lažnih uzbuna 0,1%',64,391,550,83,21);
+  text(s,'Obuhvat tvrdnje','ETH, objava iz decembra 2024.',64,505,550,38,16,C.muted);
+  panelHeading(s,'MODEL I PROVERA',665,190,550,13);
+  text(s,'Postavka eksperimenta','Llama2-7B sa SynthID-Text-om\nDIPPER-11B preformuliše tekst\nOdgovarajući ključ koristi detektor',665,245,550,145,20);
+  panelHeading(s,'DUŽINA TEKSTA',665,424,550,13);
+  text(s,'Prosečna dužina','Oko 1000 tokena pre obrade\nOko 900 tokena posle obrade',665,468,550,88,20);break;
+ }
+ case 'pipeline': {
+  const labels=[['C: isecanje','Blago centralno isecanje\nu punom postupku iz rada'],['H: promene piksela','Povećavanje razlike\nfrekvencijskih prikaza'],['L: filteri','Usklađene promene\ngrupa susednih piksela']];
+  const boxes=labels.map(([h,b],i)=>{const x=64+i*397;const q=rect(s,h,x,212,358,232,i===0?C.gray:C.pale);panelHeading(s,h,x+20,239,318,20);text(s,'Svrha faze',b,x+20,311,318,99,18);return q;});
+  arrow(s,boxes[0],boxes[1]);arrow(s,boxes[1],boxes[2]);
+  text(s,'Ograničenje promene','Kontrola sličnosti ograničava kvarenje slike tokom obrade',64,488,1152,55,23,C.blue,true);break;
  }
  case 'perceptual': {
-  const a=node(s,'Obeležja\npočetne slike f(x)',673,228,220,90);const b=node(s,'Obeležja\nkandidata f(y)',957,228,220,90);
-  const c=node(s,'Perceptivno rastojanje\nd(x, y)',788,372,290,95,C.blue,C.blue,C.white,18);arrow(s,a,c,'bottom','top');arrow(s,b,c,'bottom','top');
-  text(s,'Ograničenje sličnosti','d(x, y) ≤ τ',794,488,270,42,22,C.blue,true,'center');break;
+  const a=node(s,'Obeležja\npočetne slike',673,228,220,90);const b=node(s,'Obeležja\nkandidata',957,228,220,90);
+  const c=node(s,'Perceptivno rastojanje',788,372,290,95,C.blue,C.blue,C.white,18);arrow(s,a,c,'bottom','top');arrow(s,b,c,'bottom','top');
+  text(s,'Ograničenje sličnosti','Dozvoljena razlika izgleda',671,496,520,39,18,C.blue,true,'center');break;
  }
  case 'spectral': {
   panelHeading(s,'POČETNI I IZMENJENI PRIKAZ',665,207,525,12);
   wave(s,668,247,500,65,7,27,C.muted);wave(s,668,328,500,65,7,17,C.blue);
-  text(s,'Cilj spektralne promene','Povećaj odstupanje prikaza',665,425,530,40,20,C.blue,true);
+  text(s,'Cilj spektralne promene','Veće odstupanje prikaza',665,425,530,40,20,C.blue,true);
   text(s,'Ograničenje promene','Uz ograničenu razliku izgleda',665,477,530,40,18,C.muted);break;
  }
  case 'filter': {
-  const vals=['50','60','200'],weights=['0,6','0,3','0,1'];
   panelHeading(s,'PIKSELI SUSEDSTVA',665,204,530,12);
-  vals.forEach((v,i)=>node(s,v,674+i*175,246,145,65,C.white,C.line,C.ink,25));
+  ['50','60','200'].forEach((v,i)=>node(s,v,674+i*175,246,145,65,C.white,C.line,C.ink,25));
   panelHeading(s,'ILUSTRATIVNE TEŽINE',665,337,530,12);
-  weights.forEach((v,i)=>node(s,v,674+i*175,376,145,58,C.pale,C.line,C.blue,21));
+  ['0,6','0,3','0,1'].forEach((v,i)=>node(s,v,674+i*175,376,145,58,C.pale,C.line,C.blue,21));
   text(s,'Ponderisani zbir','50 × 0,6 + 60 × 0,3 + 200 × 0,1 = 68',665,482,531,42,17,C.ink,true);break;
  }
  case 'edges': {
   panelHeading(s,'TAMNA POVRŠINA I SVETLA OKOLINA',665,205,535,12);
-  [50,52,200].forEach((v,i)=>{
-   const sh=s.shapes.add({geometry:'rect',name:'Susedni piksel',position:{left:675+i*168,top:251,width:156,height:90},fill:`#${v.toString(16).padStart(2,'0').repeat(3)}`,line:{fill:C.line,width:1}});sh.text=String(v);sh.text.style={typeface:FONT,fontSize:'24pt',color:v<128?C.white:C.ink,alignment:'center',verticalAlignment:'middle',insets:0};
-  });
+  [50,52,200].forEach((v,i)=>{const sh=s.shapes.add({geometry:'rect',name:'Susedni piksel',position:{left:675+i*168,top:251,width:156,height:90},fill:`#${v.toString(16).padStart(2,'0').repeat(3)}`,line:{fill:C.line,width:1}});sh.text=String(v);sh.text.style={typeface:FONT,fontSize:'24pt',color:v<128?C.white:C.ink,alignment:'center',verticalAlignment:'middle',insets:0};});
   panelHeading(s,'OBIČAN PROSEK',665,382,248,12);panelHeading(s,'MALI UTICAJ SVETLOG SUSEDA',950,382,248,10.5);
-  text(s,'Rezultat','100,7',686,426,200,65,31,C.muted,true,'center');text(s,'Rezultat','58,5',974,426,200,65,31,C.blue,true,'center');
+  text(s,'Rezultat običnog proseka','100,7',686,426,200,65,31,C.muted,true,'center');text(s,'Rezultat ponderisanog proseka','58,5',974,426,200,65,31,C.blue,true,'center');
   text(s,'Težine iz ilustracije','Desno: težine 0,45, 0,50 i 0,05',665,510,530,29,13,C.muted);break;
- }
- case 'pool': {
-  grid(s,672,221,[40,44,48,52],2,57);grid(s,672,401,[44,48,52,56],2,57);
-  const a=node(s,'Prosek 46',837,235,153,72);const b=node(s,'Prosek 50',837,415,153,72,C.white,C.blue,C.blue);
-  text(s,'Srednja vrednost','(40 + 44 + 48 + 52) / 4',665,346,358,28,13,C.muted);
-  text(s,'Razlika proseka','Razlika\n4',1040,301,135,112,26,C.blue,true,'center');
-  arrow(s,a,b,'bottom','top');text(s,'Veličina prozora','Prikaz 2×2 radi čitljivosti. U radu: 5×5.',665,522,532,24,13,C.muted);break;
- }
- case 'pipeline': {
-  const labels=[['C: isecanje','10% centralnog isecanja\nu eksperimentu iz rada'],['H: direktne promene','DFL povećava odstupanje\nfrekvencijskog prikaza'],['L: filteri','Lokalni proseci i medijane\nusmeravaju grupne promene']];
-  const boxes=labels.map(([h,b],i)=>{
-   const x=64+i*397;const q=rect(s,h,x,212,358,232,i===0?C.gray:C.pale);
-   panelHeading(s,h,x+20,239,318,20);text(s,'Opis faze',b,x+20,311,318,99,18);return q;
-  });arrow(s,boxes[0],boxes[1]);arrow(s,boxes[1],boxes[2]);
-  text(s,'Ograničenje faza','Perceptivna mera ograničava promenu izgleda u fazama H i L',464,484,750,55,19,C.blue,true);break;
  }
  case 'asr': {
   for(let i=0;i<20;i++)s.shapes.add({geometry:'ellipse',name:i<16?'Negativan nalaz posle napada':'Pozitivan nalaz posle napada',position:{left:673+(i%5)*49,top:224+Math.floor(i/5)*49,width:32,height:32},fill:i<16?C.blue:'#DBB799',line:{fill:'none',width:0}});
   text(s,'Stopa u ilustraciji','16 / 20\n= 80%',976,268,205,125,33,C.blue,true,'center');
-  text(s,'Legenda','Plavo: 16 negativnih\nSvetlo: 4 pozitivna nalaza',666,448,515,68,16,C.muted);break;
+  text(s,'Legenda ilustracije','Plavo: 16 negativnih\nSvetlo: 4 pozitivna nalaza',666,448,515,68,16,C.muted);break;
  }
- case 'results': {
-  const table=s.tables.add({rows:8,columns:3,left:64,top:183,width:722,height:392,columnWidths:[370,175,177],values:paperResults});
-  for(let r=0;r<8;r++)for(let c=0;c<3;c++){
-   const cell=table.getCell(r,c);cell.fill=r===0?C.blue:(r%2===0?C.pale:C.white);
-   cell.text.style={typeface:FONT,fontSize:'16pt',color:r===0?C.white:C.ink,bold:r===0||c===2,alignment:c===0?'left':'right',verticalAlignment:'middle',insets:10};
-  }table.borders.assign({fill:C.line,width:.8,style:'solid'});for(let r=0;r<8;r++)table.rows[r].height=49;
-  panelHeading(s,'UZORAK I METRIKA',840,193,370,11);
-  text(s,'Obuhvat rezultata','100 slika\npo šemi',840,234,370,100,29,C.blue,true);
-  text(s,'Značenje metrike','Udeo slika na kojima\nprovera još nalazi žig',840,362,370,80,19);
-  text(s,'Razgraničenje rezultata','SynthID nije među\novih sedam šema',840,483,370,80,20,C.orange,true);break;
+ case 'imageResults': {
+  const vals=imageResults;
+  const table=s.tables.add({rows:3,columns:2,left:64,top:203,width:712,height:297,columnWidths:[515,197],values:vals});
+  for(let r=0;r<3;r++)for(let c=0;c<2;c++){const cell=table.getCell(r,c);cell.fill=r===0?C.blue:(r===2?C.pale:C.white);cell.text.style={typeface:FONT,fontSize:'19pt',color:r===0?C.white:C.ink,bold:r===0||c===1,alignment:c===0?'left':'right',verticalAlignment:'middle',insets:15};}
+  table.borders.assign({fill:C.line,width:.8,style:'solid'});for(let r=0;r<3;r++)table.rows[r].height=99;
+  panelHeading(s,'PRVA OBJAVA',820,204,390,13);
+  text(s,'Uslovi prve objave','Imagen, Vertex AI SDK\nGoogle osporava stopu',820,253,390,96,20,C.orange);
+  panelHeading(s,'KASNIJI TEST',820,382,390,13);
+  text(s,'Uslovi kasnijeg testa','20 Imagen-3 slika\nProvera kroz Gemini fast mode',820,431,390,104,20);break;
  }
- case 'synthid': {
-  panelHeading(s,'TVRDNJA AUTORA',64,190,520,12);
-  text(s,'Prijavljen rezultat','79%',64,239,520,125,74,C.blue,true);
-  text(s,'Značenje prijavljenog rezultata','prijavljena stopa uspeha napada',64,380,520,50,20);
-  text(s,'Detekcija prema autorima','Detekcija: približno 100% pre,\npribližno 21% posle napada',64,459,520,80,20,C.muted);
-  rect(s,'Uslovi i osporavanje',640,184,576,370);
-  panelHeading(s,'USLOVI I OSPORAVANJE',665,208,524,13);
-  text(s,'Izvor rezultata','Naknadni autorski README\nImagen i provera preko Vertex AI SDK-a',665,255,524,88,18);
-  text(s,'Ograničenje reprodukcije','Kratak navod ne daje potpun opis uzorka\ni ne potvrđuje sve novije verzije',665,365,524,75,17,C.muted);
-  text(s,'Osporavanje stope','Google DeepMind osporava stopu\n(izjava preneta u IEEE Spectrum-u)',665,465,524,72,17,C.orange,true);break;
- }
- case 'vidik': {
-  panelHeading(s,'NALAZ PROVERE ŽIGA',64,185,510,14);
-  text(s,'Pozitivan nalaz','Žig otkriven',64,248,510,44,24,C.blue,true);
-  text(s,'Tumačenje pozitivnog nalaza','Dokaz o podržanom signalu i poreklu\nu granicama konkretne provere',64,303,510,80,18);
-  text(s,'Negativan nalaz','Žig nije otkriven / neodređeno',64,438,510,44,21,C.orange,true);
-  text(s,'Tumačenje ostalih nalaza','Prikazujemo ih kao različite ishode.\nNema automatskog dokaza ljudskog porekla.',64,494,510,75,17);
-  panelHeading(s,'DODATNI IZVORI DOKAZA',670,185,535,14);
-  [['1','Izvorni fajl i provera pošiljaoca'],['2','Arhiva i drugi snimci događaja'],['3','Detekcija bez žiga i ručna provera']].forEach(([n,t],i)=>{text(s,'Korak',n,670,255+i*100,45,50,27,C.blue,true);text(s,'Provera izvora',t,735,259+i*100,470,70,18);});break;
+ case 'compare': {
+  panelHeading(s,'TEKST, PREFORMULISANJE',64,187,550,14);
+  text(s,'Šta menjamo u tekstu','Menjamo tokene i kontekste',64,248,550,52,24,C.blue,true);
+  text(s,'Šta čuvamo u tekstu','Čuvamo značenje i proveravamo\nvernost informacijama iz izvora',64,327,550,100,21);
+  text(s,'Gde je testiran tekst','Prikazan lokalni SynthID-Text test',64,475,550,69,18,C.muted);
+  panelHeading(s,'SLIKA, UNMARKER',665,187,550,14);
+  text(s,'Šta menjamo u slici','Menjamo brojčani zapis slike',665,248,550,52,24,C.blue,true);
+  text(s,'Šta čuvamo u slici','Ograničavamo promenu izgleda\ni proveravamo važne detalje',665,327,550,100,21);
+  text(s,'Gde je testirana slika','Prikazani testovi Googleove provere',665,475,550,69,18,C.muted);break;
  }
  case 'close': {
-  text(s,'Zaključak','UnMarker bira promene prema osobinama slike,\nuz kontrolu izgleda i bez upita ciljnom detektoru.',64,190,1152,95,27,C.blue,true);
-  text(s,'Tumačenje dokaza','Objavljeni rezultat tumačimo zajedno sa uzorkom,\nkonfiguracijom i kvalitetom izlaza.',64,335,1152,85,23);
-  panelHeading(s,'ZA DISKUSIJU',64,465,1152,13);
-  text(s,'Pitanje za diskusiju','Koliko oštećenja slike Vidik prihvata i koji podaci\nsu potrebni da se nezavisno ponovi SynthID eksperiment?',64,510,1152,88,21);
-  break;
+  panelHeading(s,'TEKST',64,190,550,13);text(s,'Zaključak za tekst','Nove formulacije mogu oslabiti\nstatistički obrazac tokena',64,239,1152,87,27,C.blue,true);
+  panelHeading(s,'SLIKE',64,366,550,13);text(s,'Zaključak za slike','Ciljana obrada može poremetiti žig\nuz ograničenu promenu izgleda',64,412,1152,87,27,C.blue,true);
+  text(s,'Pitanje za diskusiju','Koji sledeći dokaz Vidik traži kada žig nije otkriven?',64,570,1152,66,21);break;
  }
  }
  s.speakerNotes.text=makeSpeakerNotesParagraphs({cues:[`Okvirno vreme: ${d.seconds} sekundi.`,...d.notes],sources:d.sourceKeys.map(k=>sources[k])});
@@ -250,9 +253,9 @@ const result=await finalizePresentation({
  workspaceDir:staging,candidatePath:candidate,finalPath:validated,pythonExecutable:python,
  integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),
  layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),
- layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry','--require-native-table-slide','15'],
+ layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry','--require-native-table-slide','16'],
  explicitTotalSlideCount:18,maxTotalSlideCount:20,
- requiredNativeTableOwnerSlides:[15],requiredNativeChartOwnerSlides:[],
+ requiredNativeTableOwnerSlides:[16],requiredNativeChartOwnerSlides:[],
  fontPolicy:{basis:'design',families:[FONT]},verifyArtifactToolImport:true,
  receiptPath:path.join(staging,'validation.json'),
 });
@@ -266,8 +269,8 @@ await fs.writeFile(path.join(finalDir,'runda-4-prezentacija-3.pdf'),new Uint8Arr
 await fs.copyFile(validated,path.join(here,'runda-4-prezentacija-3.pptx'));
 await fs.copyFile(path.join(finalDir,'runda-4-prezentacija-3.pdf'),path.join(here,'runda-4-prezentacija-3.pdf'));
 const total=slides.reduce((sum,d)=>sum+d.seconds,0);
-const guide=['# Vodič za izlaganje: UnMarker i SynthID',`\n18 slajdova, okvirni plan ${Math.floor(total/60)} min ${total%60} s. Ostavljen je prostor do 20 minuta za prelaze i pitanja.`,
- '\nOvo je predlog govora. Beleške i izvori nalaze se i u PowerPoint datoteci. Brojevi u objašnjavajućim primerima nisu izvršeni SynthID eksperimenti.'];
+const guide=['# Vodič za izlaganje: zaobilaženje žiga u tekstu i slikama',`\n18 slajdova, okvirni plan ${Math.floor(total/60)} min ${total%60} s. Ostavljen je prostor do 20 minuta za prelaze i pitanja.`,
+ '\nOvo je predlog govora. Beleške i izvori nalaze se i u PowerPoint datoteci. Primeri na srpskom i brojke za računanje su ilustracije. Tekstualni eksperiment koristi lokalni model sa SynthID-Text-om, a slikovni rezultati potiču iz posebnih objava o Googleovoj proveri.'];
 slides.forEach((d,i)=>guide.push(`\n## ${i+1}. ${d.title}\n\nOkvirno vreme: ${d.seconds} s.\n\n${d.notes.join('\n\n')}`));
 await fs.writeFile(path.join(here,'vodic_za_izlaganje.md'),guide.join('\n')+'\n','utf8');
 console.log(JSON.stringify({slides:slides.length,concepts:concepts.length,seconds:total,validated,previews},null,2));

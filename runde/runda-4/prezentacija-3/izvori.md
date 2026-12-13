@@ -1,38 +1,57 @@
 # Izvori i tumačenje dokaza
 
-Pristupljeno 13. decembra 2026. Definicije su prilagođene bazi, a primeri sa Kockom i Vidikom napisani su radi objašnjenja. Nisu sprovedeni novi napadi na Google-ove usluge i ti primeri nisu predstavljeni kao stvarni eksperimenti.
+Pristupljeno 13. decembra 2026. Obrađuju se dva postupka: preformulisanje teksta i UnMarker za slike. Primeri sa Kockom i Vidikom su didaktički, bez sprovedenih novih napada na Googleove usluge. Izvorni sadržaj i govorne beleške označavaju obuhvat svake brojke.
 
-## Osnovni postupak UnMarker-a
+## Tekstualni napad
 
-[A. Kassis i U. Hengartner, UnMarker: A Universal Attack on Defensive Image Watermarking, IEEE Symposium on Security and Privacy, 2025](https://arxiv.org/abs/2405.08363), DOI 10.1109/SP61157.2025.00005. Korišćena je autorska verzija arXiv:2405.08363v2.
+[K. Krishna, Y. Song, M. Karpinska, J. Wieting i M. Iyyer, Paraphrasing evades detectors of AI-generated text, but retrieval is an effective defense, NeurIPS 2023](https://arxiv.org/abs/2303.13408), odeljak 3, opisuje DIPPER, model za preformulisanje odlomaka uz kontrolu promene reči i redosleda sadržaja. Odeljak 4 ispituje detektore generisanog teksta. Ovaj rad prethodi SynthID-Text-u i njegov rezultat nije predstavljen kao SynthID eksperiment.
 
-- Odeljak 3: model pretnje i odsustvo upita ciljnom detektoru tokom pripreme napada.
-- Odeljci 2.1 i 4.1.2: podela na semantičke i nesemantičke žigove i hipoteze o njihovom signalu. Te hipoteze nisu predstavljene kao dokaz o svakom mogućem ili budućem žigu.
-- Odeljak 5.1: direktne promene piksela, Direct Fourier Loss i ograničenja promene izgleda.
-- Odeljci 5.2.1–5.2.3: očuvanje ivica, optimizabilni filteri i podešavanje za konkretan ulaz.
-- Odeljak 5.2.4: Mean Pool Loss, prozori 5×5 i dodatni cilj približavanja lokalnim medijanama. Niskofrekvencijska faza nije pojednostavljena na „samo maksimizuj DFL“.
-- Odeljak 6.1 i tabela 2: po 100 slika za svaku od sedam šema. Sa slajda 15 može se proveriti sledeći prepis kolone Detect za konfiguraciju CHL: Yu1 31%, Yu2 0%, HiDDeN 0%, PTW 11%, Stable Signature 4%, StegaStamp 43%, Tree-Ring 40%. Pre napada sve imaju 100% detekcije. To nisu bit-tačnost ni ukupna klasifikaciona tačnost.
-- Odeljak 6.1: autori pri evaluaciji koriste i LPIPS-VGG, različit od mera koje neposredno optimizuju. Sama jedna brojka sličnosti ne zamenjuje vizuelnu proveru.
+[N. Jovanović, T. Gloaguen i M. Vechev, Probing Google DeepMind’s SynthID-Text Watermark, ETH Zürich SRI Lab, 20. decembar 2024](https://www.sri.inf.ethz.ch/blog/probingsynthid), odeljak 4, izvor je konkretnog SynthID-Text ispitivanja.
 
-## Poseban rezultat za SynthID
+- Generator: lokalni Llama2-7B sa SynthID-Text-om. Autori izričito objašnjavaju da su eksperimente izveli lokalno, jer tadašnji Gemini App i Web nisu bili pogodni za hiljade sličnih upita.
+- Parafrazer: DIPPER-11B. Tekstovi imaju prosečno oko 1000 tokena pre i 900 posle preformulisanja.
+- Provera: weighted mean detektor iz njihovog podešavanja, ciljna stopa lažno pozitivnih nalaza 0,1%. Autori uspeh računaju kao dobru parafrazu prema P-SP meri uz negativan nalaz žiga, FNR* pri toj stopi.
+- U tekstu izveštaja navode stope iznad 90% za ispitani SynthID-Text postupak čak i bez prethodnog učenja obrasca žiga. Prezentacija obrađuje tu osnovnu varijantu. Rezultat blizu 100% uz prethodno učenje obrasca nije pripisan samostalnom preformulisanju.
+- Broj nije predstavljen kao ispitivanje trenutne Googleove interne provere tekstova iz Geminija, kao rezultat za srpski jezik ili kao garancija za svaku dužinu i podešavanje.
 
-[Zvanični repozitorijum autora, odeljak Google SynthID](https://github.com/andrekassis/ai-watermark#news) navodi 79% uspeha i pad detekcije sa približno 100% na približno 21%, za eksperiment sa Imagen slikama i proverom preko Vertex AI SDK-a. Autori navode i moguće teškoće automatizovanog ponavljanja preko kasnije izmenjene dostupnosti verifikacije. Ovo je dodatna objava, a ne red u tabeli sedam šema iz rada.
+[S. Dathathri i dr., Scalable watermarking for identifying large language model outputs, Nature 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11499265/) izvor je veze g-vrednosti sa ključem, kontekstom i tokenom, kao i objašnjenja provere. Pojmovi iz kolegine prezentacije koriste se kao predznanje, bez novih beleški za iste termine. Primere na srpskom ne predstavljamo kao stvarnu tokenizaciju ili izlaze DIPPER-a.
 
-[IEEE Spectrum, AI Watermark Remover Defeats Top Techniques](https://spectrum.ieee.org/ai-watermark-remover), dopuna od 15. avgusta 2025, prenosi da je Google DeepMind osporio prijavljenu stopu i naveo znatno niži rezultat u svojoj proveri. Članak služi kao izvor te javne izjave, dok objašnjenje algoritma potiče iz rada i autorskog koda.
+## Kvalitet preformulisanog teksta
 
-Zato je formulacija u prezentaciji „autori prijavljuju“, uz vidljivo osporavanje. Iz kratke objave nije izmišljena veličina SynthID uzorka. Nisu izvedeni zaključci o današnjoj implementaciji, SynthID-Text-u, zvuku ili svim video verzijama.
+[J. Wieting i dr., Paraphrastic Representations at Scale, EMNLP 2022](https://aclanthology.org/2022.emnlp-demos.38/) opisuje reprezentacije i procenu semantičke sličnosti teksta. Semantička sličnost opisuje bliskost značenja, a automatska ocena može propustiti promenu važnog detalja.
 
-[S. Gowal i dr., SynthID-Image: Image watermarking at internet scale, 2025](https://arxiv.org/abs/2510.09263), odeljak 6, koristi se za perspektivu odbrane: sposobnosti napadača, računarski resursi, robusno treniranje i granice otpornosti. Taj rad ne tretiramo kao nezavisno potvrđivanje UnMarker-ovih 79%.
+[J. Maynez i dr., On Faithfulness and Factuality in Abstractive Summarization, ACL 2020](https://aclanthology.org/2020.acl-main.173/) izvor je pojma vernosti datom tekstu. Primenjujemo ga na parafrazu: prenete informacije treba da imaju potporu u izvorniku. To je drugačije od nezavisnog potvrđivanja istinitosti događaja. Potpunost i očuvanje svih važnih detalja proveravaju se posebno.
 
-## Izvori pojedinačnih pojmova
+Izraz „vernost izvornom tekstu“ izabran je radi jasnog razlikovanja od postojeće verodostojnosti, koja u bazi znači likelihood. Engleski termini i aliasi nalaze se u beleškama.
 
-- [NIST AI 100-2e2025](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf), odeljak 2.2: namerne promene ulaza pri napadima izbegavanja, osnova za adverzarijalnu perturbaciju.
-- [R. Zhang i dr., The Unreasonable Effectiveness of Deep Features as a Perceptual Metric, CVPR 2018](https://richzhang.github.io/PerceptualSimilarity/): naučene perceptivne mere, osnova za perceptivno rastojanje. LPIPS je primer mere, ne naziv svih takvih mera.
-- [C. Tomasi i R. Manduchi, Bilateral Filtering for Gray and Color Images, ICCV 1998](https://users.cs.duke.edu/~tomasi/papers/tomasi/tomasiIccv98.pdf): uticaj prostorne blizine i sličnosti boja pri očuvanju ivica.
-- [I. Goodfellow, Y. Bengio i A. Courville, Deep Learning, odeljak 9.3](https://www.deeplearningbook.org/contents/convnets.html): prostorno sažimanje prosekom. MPL u UnMarker-u poredi rezultate te operacije.
+## Slikovni napad
 
-## Terminologija i ilustracije
+[A. Kassis i U. Hengartner, UnMarker: A Universal Attack on Defensive Image Watermarking, IEEE S&P 2025](https://arxiv.org/abs/2405.08363), DOI 10.1109/SP61157.2025.00005. Korišćena je autorska verzija arXiv:2405.08363v2.
 
-Izrazi „semantički žig“, „optimizabilni filter“ i „spektralni gubitak“ imaju izvorne engleske termine uz naslov, jer prevodi nisu potpuno ustaljeni. „Univerzalan“ u ovoj prezentaciji znači isti postupak za različite šeme, uz zasebno traženje promena za svaku sliku. To nije jedna univerzalna perturbacija.
+- Odeljak 3: odsustvo odgovora ciljnog detektora tokom pripreme napada. Završno merenje ostaje odvojeno.
+- Odeljak 5.1: direktne promene piksela i Direct Fourier Loss, zbir apsolutnih vrednosti razlika kompleksnih Furijeovih koeficijenata. To nije samo razlika amplituda.
+- Odeljci 5.2.1–5.2.3: optimizabilni filteri, težine susedstva i dodatni uticaj razlike boja radi očuvanja ivica.
+- Odeljak 5.2.4: niskofrekvencijska faza koristi lokalne proseke i lokalne medijane. Sažetak nije predstavljen kao samo primena DFL-a na niže frekvencije.
+- Originalni rad testira sedam drugih šema, a ne SynthID. Hipoteze autora o nosaču žiga ne predstavljamo kao dokazan zakon za sve buduće šeme ili otkrivenu tajnu implementaciju SynthID-a.
 
-Dijagrami piksela, filtera i frekvencijskih promena su izvorne didaktičke ilustracije. Primer 16/20 = 80% objašnjava računanje stope, a nije prikaz SynthID uzorka. Granica vizuelne sličnosti razlikuje se od praga provere žiga.
+[R. Zhang i dr., The Unreasonable Effectiveness of Deep Features as a Perceptual Metric, CVPR 2018](https://richzhang.github.io/PerceptualSimilarity/) izvor je perceptivnog rastojanja i LPIPS-a kao jednog primera. Mali rezultat ne zamenjuje ljudsku proveru izgleda. UnMarker u optimizaciji i evaluaciji koristi različite konkretne mere prema postavci rada.
+
+[C. Tomasi i R. Manduchi, Bilateral Filtering for Gray and Color Images, ICCV 1998](https://users.cs.duke.edu/~tomasi/papers/tomasi/tomasiIccv98.pdf) izvor je filtriranja uz očuvanje ivica. UnMarker kombinuje dodatne težine vezane za boju sa optimizovanim prostornim težinama. Običan bilateralni filter nije predstavljen kao ceo napad.
+
+## Dva odvojena rezultata UnMarker-a protiv SynthID-a
+
+[Autorski repozitorijum UnMarker, odeljak Google SynthID](https://github.com/andrekassis/ai-watermark#news) prijavljuje 79% uspeha, uz pad detekcije sa približno 100% na 21%. Navodi Imagen i proveru preko Vertex AI SDK-a. Veličina SynthID uzorka nije izmišljena na osnovu uzoraka drugih šema.
+
+[IEEE Spectrum, AI Image Watermarking Faces New Threat From UnMarker](https://spectrum.ieee.org/ai-watermark-remover), dopuna 15. avgusta 2025, prenosi da Google DeepMind osporava prijavljenu stopu i navodi niži rezultat svog ispitivanja. Zato je na slajdu 16 ta brojka autorski navod sa vidljivim osporavanjem.
+
+[J. Cao i dr., MarkNull, USENIX Security 2026, odeljak 7.3 i tabela 4](https://arxiv.org/html/2608.10166v1#S7.SS3) izvor je kasnijeg testa više napada na 20 Imagen-3 slika, sa proverom kroz Gemini fast mode. Red UnMarker ima ASR 100% i CQS 2,86. Ovaj rad se koristi samo kao izvor rezultata za UnMarker. MarkNull nije treći metod u prezentaciji.
+
+Autori u ta dva testa koriste različite postavke. Broj 100% opisuje svih 20 slika tog uzorka i nije univerzalna garancija, niti direktan dokaz poboljšanja sa 79% na 100%. Podaci o kvalitetu takođe su deo ocene napada.
+
+## Ilustracije i procena uspeha
+
+Brojevi 50, 60 i 200 sa težinama 0,6, 0,3 i 0,1 daju 68. Brojevi 50, 52 i 200 daju običan prosek oko 100,7, a težine 0,45, 0,50 i 0,05 daju 58,5. To su didaktičke ilustracije, bez tvrdnje da pokazuju stvarne SynthID piksele.
+
+Primer 16/20 = 80% objašnjava stopu uspeha. Početnih 20 slika ima potvrđen žig, a posle napada 16 dobija negativan nalaz. Kvalitet i neodređeni nalazi beleže se posebno. Protokol koji zahteva i dobru parafrazu nije identičan protokolu koji samo prebrojava negativne nalaze slika.
+
+[S. Gowal i dr., SynthID-Image: Image watermarking at internet scale, 2025](https://arxiv.org/abs/2510.09263), odeljci 6 i 7, koristi se za granice otpornosti i tumačenje rezultata u Vidiku. Negativan nalaz žiga ne potvrđuje ljudsko poreklo ni istinitost događaja.

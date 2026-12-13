@@ -20,4 +20,4 @@ U Vidikovom ispitivanju filter drugačije obrađuje jednoličan put, a drugačij
 ## Napomene
 - Težine su nenegativne i zbir im je 1, što UnMarker postiže [[Softmax|softmax-om]].
 - Podešavanje za jednu sliku nije treniranje ciljnog detektora. Proveravani detektor ostaje nepoznat napadaču.
-- Postupak spaja više filtera, [[Filtriranje uz očuvanje ivica|očuvanje ivica]] i direktnu [[Adverzarijalna perturbacija|perturbaciju]] ulaza.
+- Postupak spaja više filtera, [[Filtriranje uz očuvanje ivica|očuvanje ivica]] i direktne promene piksela ulaza.

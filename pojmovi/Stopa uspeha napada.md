@@ -20,4 +20,6 @@ Vidik uzima 20 fotografija sa pozitivnim nalazom žiga, obrađuje ih i ponavlja 
 ## Napomene
 - Ako su svi primerci pre napada pozitivni, a provera binarna, ASR = 1 − [[Stopa otkrivanja|stopa otkrivanja]] posle napada. Kod tri ishoda neodređene nalaze prikazujemo zasebno.
 - Autori u repozitorijumu prijavljuju 79% uspeha za svoj SynthID eksperiment, uz pad detekcije sa približno 100% na približno 21%. To je dodatni rezultat, odvojen od sedam šema u radu. Google DeepMind osporio je stopu u izjavi prenetoj u IEEE Spectrum-u 15. avgusta 2025.
+- U radu MarkNull (USENIX Security 2026), odeljak 7.3 i tabela 4, red UnMarker ima 100% uspeha na 20 Imagen-3 slika, proverenih kroz Gemini fast mode. To je odvojen eksperiment: https://arxiv.org/html/2608.10166v1#S7.SS3
+- ETH pri tekstualnom napadu koristi meru koja zahteva i dobru parafrazu i negativan nalaz pri ciljnoj stopi lažno pozitivnih nalaza 0,1%. Protokole sa različitim uslovima uspeha ne poređujemo direktno: https://www.sri.inf.ethz.ch/blog/probingsynthid
 - Kvalitet, vreme i resursi su zasebni kriterijumi. Neupotrebljiva slika može prevariti proveru, a ipak biti neuspešan praktičan napad.

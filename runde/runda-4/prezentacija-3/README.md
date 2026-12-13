@@ -1,6 +1,6 @@
-# Runda 4, prezentacija 3: UnMarker i napad na SynthID
+# Runda 4, prezentacija 3: zaobilaženje SynthID žiga u tekstu i slikama
 
-**Prezenter:** Stefan Oluic. **Obim:** 10 novih pojmova, 18 slajdova. **Plan izlaganja:** oko 17 minuta, sa prostorom za prelaze i pitanja do 20 minuta.
+**Prezenter:** Stefan Oluic. **Obim:** 10 novih pojmova, 18 slajdova. **Plan izlaganja:** 16 minuta i 50 sekundi, sa prostorom za prelaze i pitanja do 20 minuta.
 
 ## Materijali
 
@@ -10,35 +10,51 @@
 - [Izvori i granice rezultata](izvori.md).
 - Izvorni sadržaj: [sadrzaj.mjs](sadrzaj.mjs). Generisanje slajdova: [build_presentation.mjs](build_presentation.mjs).
 
-## Nastavak prethodnih prezentacija
+## Nastavak kolegine prezentacije
 
-Prezentacija se nadovezuje na [SynthID prezentaciju Danila Drobnjaka, PR #11](https://github.com/mijatkrivokapic/ai-content-detection/pull/11), posebno na naučeni žig i kratak pomen UnMarker-a na slajdu 12. Preuzima njen pregledan plavo-beli stil, definicije sa dijagramima i izvore uz slajdove.
+Prezentacija nastavlja [SynthID prezentaciju Danila Drobnjaka, PR #11](https://github.com/mijatkrivokapic/ai-content-detection/pull/11). Zadržava njen plavo-beli stil i izvore uz slajdove. G-vrednosti, turnirsko uzorkovanje, žig bez izobličenja, preskakanje ponovljenog konteksta, funkcija ocene žiga, naučeni žig, poruka žiga, neodređen nalaz i metapodatak o poreklu služe kao predznanje.
 
-Vodeni žig, ključ, detektor, prag odluke, frekvencijski domen, regeneracija i naučeni žig služe kao predznanje. G-vrednosti, turnirsko uzorkovanje, poruka žiga, metapodaci i ostali pojmovi kolega ne uvode se ponovo. Prva prezentacija o System 1 modelima i kaskadi koristi se u završnoj primeni na Vidik.
+Obrađuje dva napada: preformulisanje teksta pomoću DIPPER-a i UnMarker za slike. Tekstualni deo pokazuje kako nove reči i konteksti mogu oslabiti obrazac žiga, uz proveru značenja i vernosti izvoru. Slikovni deo pokazuje ciljane promene piksela i filtriranje, uz ograničavanje promene izgleda.
 
-## Novi pojmovi
+## Deset novih pojmova
 
-| # | Pojam | Slajd |
+| # | Pojam | Slajd | Uloga |
+|---|---|---|---|
+| 1 | [[Napad bez upita]] | 3 | Zajedničko ograničenje napada |
+| 2 | [[Parafraziranje]] | 4 | Tekstualna operacija |
+| 3 | [[Parafrazer]] | 5 | Sistem koji preformuliše tekst |
+| 4 | [[Semantička sličnost]] | 7 | Bliskost značenja |
+| 5 | [[Vernost izvornom tekstu]] | 8 | Potpora informacija u izvorniku |
+| 6 | [[Perceptivno rastojanje]] | 11 | Razlika izgleda dve slike |
+| 7 | [[Spektralni gubitak]] | 12 | Cilj lokalne pretrage izmene slike |
+| 8 | [[Optimizabilni filter]] | 13 | Podešavanje težina susednih piksela |
+| 9 | [[Filtriranje uz očuvanje ivica]] | 14 | Ograničavanje razmazivanja granica |
+| 10 | [[Stopa uspeha napada]] | 15 | Tumačenje rezultata oba napada |
+
+Nazivi i aliasi provereni su prema 84 pojma sa `main` i 19 novih pojmova prezentacija 1 i 2 runde 4. Parafraziranje je operacija, parafrazer sistem, a postojeći napad uklanjanjem imenuje cilj napada. To su odvojena značenja. Kolegine beleške nisu kopirane na ovu granu.
+
+Četiri beleške iz prethodne verzije ove prezentacije zamenjene su tekstualnim pojmovima. Stara verzija ostaje u istoriji Gita. Raniji PR #12 zatvoren je bez spajanja na zahtev prezentera.
+
+## Tok izlaganja
+
+| Deo | Slajdovi | Plan |
 |---|---|---|
-| 1 | [[Univerzalni napad na žig]] | 4 |
-| 2 | [[Napad bez upita]] | 5 |
-| 3 | [[Semantički žig]] | 6 |
-| 4 | [[Adverzarijalna perturbacija]] | 7 |
-| 5 | [[Perceptivno rastojanje]] | 8 |
-| 6 | [[Spektralni gubitak]] | 9 |
-| 7 | [[Optimizabilni filter]] | 10 |
-| 8 | [[Filtriranje uz očuvanje ivica]] | 11 |
-| 9 | [[Usrednjavanje po blokovima]] | 12 |
-| 10 | [[Stopa uspeha napada]] | 14 |
+| Uvod i zajedničko ograničenje | 1–3 | 1 min 45 s |
+| Preformulisanje teksta i njegov rezultat | 4–9 | 6 min 10 s |
+| UnMarker i četiri slikovna pojma | 10–14 | 5 min 15 s |
+| Uspeh, slikovni rezultati, poređenje i završetak | 15–18 | 3 min 40 s |
+| Ukupno | 18 | 16 min 50 s |
 
-Nazivi i aliasi provereni su prema 84 pojma na `main` i 19 novih pojmova kolega u rundi 4. Beleške u ovoj grani imaju veze ka postojećoj bazi i ka međusobno potrebnim novim pojmovima. Kolegine beleške nisu kopirane na ovu granu.
+Ne uvodi se treći napad. MarkNull se pominje samo kao izvor kasnijeg eksperimenta u kojem je testiran i UnMarker.
 
-## Značenje rezultata
+## Obuhvat dokaza
 
-Tabela na slajdu 15 prikazuje sedam javno opisanih šema iz rada UnMarker, po 100 slika za svaku šemu. SynthID rezultat na slajdu 16 je naknadna tvrdnja autora iz njihovog repozitorijuma, uz navedeno osporavanje Google DeepMind-a. Procenat se ne predstavlja kao opšta uspešnost na svim verzijama SynthID-a. Ilustrativni primeri iz Kocke i Vidika jasno su odvojeni od podataka autora.
+Tekstualni rezultat potiče iz ETH-ovog lokalnog ispitivanja Llama2-7B modela sa SynthID-Text-om i DIPPER-11B parafrazera. Nije predstavljen kao izmeren rezultat na trenutnoj Googleovoj internoj proveri tekstova iz Geminija. DIPPER je alat iz rada iz 2023, a konkretno SynthID ispitivanje potiče iz 2024.
+
+Za slike su razdvojeni prijavljenih 79% uspeha iz naknadne autorske objave, uz Googleovo osporavanje, i 100% za UnMarker na 20 Imagen-3 slika u kasnijem radu MarkNull. Procenti različitih medijuma i eksperimenata ne služe kao direktno rangiranje metoda. Srpski tekstovi i numerički primeri su ilustracije.
 
 ## Ponovno generisanje
 
-PPTX se može neposredno uređivati u PowerPoint-u. Za ponovno generisanje iz izvornog koda potreban je Codex paket `@oai/artifact-tool`, Node.js, Python i prezentacijski pomoćni alati. Putanje se zadaju kroz `CODEX_NODE_MODULES`, `CODEX_PRESENTATIONS_SKILL_DIR` i `CODEX_RUNTIME_PYTHON`. `CODEX_SLIDE_BUILD_DIR` određuje privremeni radni direktorijum, a `CODEX_SLIDE_BUILD_VERSION` novu oznaku izvoza. Potom se izvršava `node build_presentation.mjs`. Privremeni izvozi i izveštaji provere ostaju van materijala za predaju.
+PPTX može neposredno da se uređuje u PowerPoint-u. Za izvoz iz izvornog koda potrebni su Codex paket `@oai/artifact-tool`, Node.js, Python i prezentacijski pomoćni alati. Putanje se zadaju kroz `CODEX_NODE_MODULES`, `CODEX_PRESENTATIONS_SKILL_DIR` i `CODEX_RUNTIME_PYTHON`. `CODEX_SLIDE_BUILD_DIR` određuje privremeni direktorijum, a `CODEX_SLIDE_BUILD_VERSION` novu oznaku izvoza. Izvršava se `node build_presentation.mjs`.
 
-Za PDF izvoz koriste se lokalno instalirani Arial fontovi (`arial.ttf`, `arialbd.ttf`, `ariali.ttf`, `arialbi.ttf`). Na Windows-u se podrazumevano čitaju iz sistemskog foldera Fonts; `CODEX_PDF_FONT_DIR` može zadati drugu lokaciju. Fontovi nisu uključeni u repozitorijum.
+Za PDF se koriste lokalni Arial fontovi `arial.ttf`, `arialbd.ttf`, `ariali.ttf` i `arialbi.ttf`. Na Windows-u se čitaju iz sistemskog foldera Fonts. `CODEX_PDF_FONT_DIR` može zadati drugu lokaciju. Fontovi nisu uključeni u repozitorijum, a privremeni izveštaji ostaju van materijala za predaju.

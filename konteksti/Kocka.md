@@ -14,6 +14,7 @@ Bacanje kocke za igru. Služi za jednostavne primere koji pokazuju suštinu pojm
 - **Crvena i plava kocka**: u džepu su crvena poštena i plava nameštena kocka.
 - **Fotografija kocke**: sudija fotografiše crvenu kocku na svetlom stolu. Radne kopije služe za primere filtriranja, vizuelne sličnosti i žiga; nisu stvarni eksperimenti sa SynthID-om.
 - **Aparat za bacanje**: uređaj koji baca kocku nepravilnog oblika i daje ishode, bez zapisanih verovatnoća.
+- **Opis bacanja**: sudija opisuje ishod rečenicom, npr. „Plava kocka je pri prvom bacanju dala šesticu“. Preformulisane verzije treba da čuvaju ishod i ostale podatke, dok numerički zapisnik ostaje nepromenjen.
 - **Zapisnik**: bacanja zapisana kao niz brojeva razdvojenih zarezom, npr. „6,1,6“.
 - **Program sa žigom**: program koji „baca“ virtuelnu poštenu kocku, ali posle svake trojke češće bira peticu nego što bi to poštena kocka radila; par (3, 5) je ključ žiga, poznat samo autoru programa.
 - **Zelena kocka**: nameštena na jedinicu; jedinica pada sa verovatnoćom 1/2, a svaki od ostalih brojeva sa 1/10.
