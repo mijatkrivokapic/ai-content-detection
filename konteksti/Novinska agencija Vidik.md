@@ -13,13 +13,19 @@ Vidik je izmišljena novinska agencija koja prikuplja fotografije, video snimke,
 - **Dopisnici**: saradnici na terenu koji šalju materijal.
 - **Građani očevici**: spoljni pošiljaoci materijala, identifikovani samo nalogom.
 - **Nalog „očevidac“**: lažni nalog na prijemnom portalu, sa generisanom profilnom fotografijom; šalje redakciji snimak navodnog incidenta i opis događaja generisan jezičkim modelom, kao i fotografiju navodne poplave u centru Kraljeva generisanu iz prompta.
+- **Nalog „meštanin“**: nalog na prijemnom portalu koji šalje izveštaj o nevremenu u Čačku, od 200 tokena, i fotografiju drveća palog na automobile. Oba je napravio javnim četbotom. Izveštaj je poslao bez izmena, a fotografiju je snimio ekranom i smanjio, pa je metapodatak o poreklu izgubljen.
 
 ### Modeli kojima se služi nalog „očevidac“
 - **Jezički model**: piše opis događaja; eksplicitni model sa rečnikom od oko 100 000 tokena. Pri uzorkovanju ugrađuje vodeni žig čiji ključ drži proizvođač modela, koji primaocima sadržaja nudi uslugu provere žiga.
 - **Model lica (StyleGAN)**: pravi profilnu fotografiju; treniran na skupu FFHQ (oko 70 000 portreta sa Flickra). Fotografiju pravi iz vektora od 512 brojeva uzorkovanih iz standardne normalne raspodele; implicitni model.
 - **Model slika iz teksta**: pravi fotografiju poplave iz prompta; radi u latentnom prostoru, sa enkoderom i dekoderom koji prevode između piksela i latentnog prostora. Ugrađuje vodeni žig u početni šum. To je latentni difuzioni model: sliku dobija postepenim uklanjanjem šuma u latentnom prostoru.
 
+### Javni četbot i provera porekla
+- **Javni četbot**: besplatan četbot velikog proizvođača, po uzoru na Gemini i SynthID. Njime se služi nalog „meštanin“. Jezički model četbota ugrađuje vodeni žig turnirskim uzorkovanjem: g-vrednosti određuju ključ proizvođača i četiri prethodna tokena, turnir ima 30 slojeva, a posle ponovljenog konteksta token se bira bez turnira. Model za slike četbota svaku fotografiju, i generisanu i stvarnu koju je korisnik dao na izmenu, posle nastanka označava naučenim žigom sa porukom od 32 bita (identifikator modela i verzije) i dodaje joj digitalno potpisan metapodatak o poreklu po standardu C2PA.
+- **Portal za proveru porekla**: usluga proizvođača javnog četbota, po uzoru na SynthID Detector, na kojoj agencija kao medij partner besplatno proverava tekst, fotografiju, video ili audio zapis. Daje jedan od tri nalaza: „žig otkriven“, „žig nije otkriven“ i „neodređeno“.
+
 ### Sistemi
+- **Službeni telefoni dopisnika**: fotoaparat telefona svaku fotografiju digitalno potpisuje metapodatkom o poreklu po standardu C2PA, sa podacima o uređaju i vremenu snimanja.
 - **Prijemni portal**: aplikacija preko koje dopisnici i građani šalju materijal redakciji; pošiljalac ima nalog sa imenom i profilnom fotografijom.
 - **Filter neželjene pošte**: klasifikator koji ocenjuje da li je poruka pristigla u redakciju neželjena.
 - **Detektor za tekst**: tekstu pristiglom preko prijemnog portala dodeljuje perpleksnost iz ugla jezičkog modela. Tekst sa perpleksnošću ispod izabranog praga označava kao generisan.
@@ -33,3 +39,4 @@ Vidik je izmišljena novinska agencija koja prikuplja fotografije, video snimke,
 
 ### Procesi
 - **Prijem i provera materijala**: materijal pristigao preko prijemnog portala proverava se pre objave.
+- **Ručna provera**: materijal za koji provera ne daje odluku redakcija proverava sama: od pošiljaoca traži izvorni fajl i poredi materijal sa drugim izvorima.
