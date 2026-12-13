@@ -142,13 +142,6 @@ for (const d of slides) {
   panelHeading(s,'PREFORMULISANA VERZIJA',665,383,520,13);
   text(s,'Tekst posle parafraziranja','Tri stabla pala su usled\nnevremena u Čačku.',665,425,520,88,23,C.blue);break;
  }
- case 'paraphraser': {
-  const a=node(s,'Generator\nLlama2-7B\nsa žigom',661,227,160,108);
-  const b=node(s,'Parafrazer\nDIPPER-11B',847,227,160,108,C.blue,C.blue,C.white);
-  const c=node(s,'Provera\nSynthID-Text',1033,227,160,108);arrow(s,a,b);arrow(s,b,c);
-  panelHeading(s,'ISTRAŽIVAČKO PODEŠAVANJE',665,390,520,13);
-  text(s,'Obuhvat lokalnog modela','Lokalni generator i detektor\nsa odgovarajućim ključem',665,434,520,87,21);break;
- }
  case 'contexts': {
   panelHeading(s,'PRE PREFORMULISANJA',64,191,550,14);
   text(s,'Prethodne reči','Drvo je palo na',64,261,550,60,28);
@@ -191,6 +184,15 @@ for (const d of slides) {
   const a=node(s,'Obeležja\npočetne slike',673,228,220,90);const b=node(s,'Obeležja\nkandidata',957,228,220,90);
   const c=node(s,'Perceptivno rastojanje',788,372,290,95,C.blue,C.blue,C.white,18);arrow(s,a,c,'bottom','top');arrow(s,b,c,'bottom','top');
   text(s,'Ograničenje sličnosti','Dozvoljena razlika izgleda',671,496,520,39,18,C.blue,true,'center');break;
+ }
+ case 'budget': {
+  panelHeading(s,'OGRANIČENJE RAZLIKE SLIKA',665,207,530,13);
+  const b=node(s,'Dozvoljeno rastojanje\nnajviše 0,05',665,251,525,87,C.blue,C.blue,C.white,23);
+  const a=node(s,'Kandidat A: 0,04',665,395,249,73,C.white,C.line,C.ink,20);
+  const c=node(s,'Kandidat B: 0,08',941,395,249,73,C.white,C.line,C.ink,20);
+  arrow(s,b,a,'bottom','top');arrow(s,b,c,'bottom','top');
+  text(s,'U dozvoljenim granicama','U budžetu',665,492,249,40,18,C.teal,true,'center');
+  text(s,'Izvan dozvoljenih granica','Prekoračenje',941,492,249,40,18,C.orange,true,'center');break;
  }
  case 'spectral': {
   panelHeading(s,'POČETNI I IZMENJENI PRIKAZ',665,207,525,12);

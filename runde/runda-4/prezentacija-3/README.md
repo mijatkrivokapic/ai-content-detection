@@ -21,27 +21,27 @@ Obrađuje dva napada: preformulisanje teksta pomoću DIPPER-a i UnMarker za slik
 | # | Pojam | Slajd | Uloga |
 |---|---|---|---|
 | 1 | [[Napad bez upita]] | 3 | Zajedničko ograničenje napada |
-| 2 | [[Parafraziranje]] | 4 | Tekstualna operacija |
-| 3 | [[Parafrazer]] | 5 | Sistem koji preformuliše tekst |
-| 4 | [[Semantička sličnost]] | 7 | Bliskost značenja |
-| 5 | [[Vernost izvornom tekstu]] | 8 | Potpora informacija u izvorniku |
-| 6 | [[Perceptivno rastojanje]] | 11 | Razlika izgleda dve slike |
+| 2 | [[Parafraziranje]] | 4 | Preformulisanje teksta i uloga DIPPER-a |
+| 3 | [[Semantička sličnost]] | 6 | Bliskost značenja |
+| 4 | [[Vernost izvornom tekstu]] | 7 | Potpora informacija u izvorniku |
+| 5 | [[Perceptivno rastojanje]] | 10 | Mera razlike izgleda dve slike |
+| 6 | [[Budžet izmene]] | 11 | Dozvoljeni obim promene sadržaja |
 | 7 | [[Spektralni gubitak]] | 12 | Cilj lokalne pretrage izmene slike |
 | 8 | [[Optimizabilni filter]] | 13 | Podešavanje težina susednih piksela |
 | 9 | [[Filtriranje uz očuvanje ivica]] | 14 | Ograničavanje razmazivanja granica |
 | 10 | [[Stopa uspeha napada]] | 15 | Tumačenje rezultata oba napada |
 
-Nazivi i aliasi provereni su prema 84 pojma sa `main` i 19 novih pojmova prezentacija 1 i 2 runde 4. Parafraziranje je operacija, parafrazer sistem, a postojeći napad uklanjanjem imenuje cilj napada. To su odvojena značenja. Kolegine beleške nisu kopirane na ovu granu.
+Nazivi i aliasi provereni su prema 84 pojma sa `main` i 19 novih pojmova prezentacija 1 i 2 runde 4. Parafraziranje obuhvata i kratko objašnjenje parafrazera i konkretnog alata DIPPER, bez zasebne beleške o sistemu. Budžet izmene određuje dozvoljeni obim promene, dok perceptivno rastojanje meri razliku slika. Postojeći napad uklanjanjem imenuje cilj napada. Kolegine beleške nisu kopirane na ovu granu.
 
-Četiri beleške iz prethodne verzije ove prezentacije zamenjene su tekstualnim pojmovima. Stara verzija ostaje u istoriji Gita. Raniji PR #12 zatvoren je bez spajanja na zahtev prezentera.
+Izbor pojmova preuređen je za dva medijuma. Objašnjenje parafrazera spojeno je sa parafraziranjem, a slobodno mesto koristi budžet izmene. Stara verzija ostaje u istoriji Gita. Raniji PR #12 zatvoren je bez spajanja na zahtev prezentera.
 
 ## Tok izlaganja
 
 | Deo | Slajdovi | Plan |
 |---|---|---|
 | Uvod i zajedničko ograničenje | 1–3 | 1 min 45 s |
-| Preformulisanje teksta i njegov rezultat | 4–9 | 6 min 10 s |
-| UnMarker i četiri slikovna pojma | 10–14 | 5 min 15 s |
+| Preformulisanje teksta i njegov rezultat | 4–8 | 5 min 30 s |
+| UnMarker i pet slikovnih pojmova | 9–14 | 5 min 55 s |
 | Uspeh, slikovni rezultati, poređenje i završetak | 15–18 | 3 min 40 s |
 | Ukupno | 18 | 16 min 50 s |
 

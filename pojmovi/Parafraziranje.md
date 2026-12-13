@@ -18,7 +18,8 @@ U kontrolisanom ogledu Vidik menja tekst „U Čačku je nevreme oborilo tri sta
 **Agencija Vidik.** Zameniti „tri stabla“ sa „pet stabala“ menja informaciju iz izvornika. Takav izlaz zahteva ispravku, čak i ako provera više ne otkriva žig.
 
 ## Napomene
-- Parafraziranje može da obavi čovek ili [[Parafrazer|parafrazer]]. Samo po sebi nema napadački cilj.
+- Parafraziranje može da obavi čovek ili parafrazer, sistem koji za ulazni tekst proizvodi preformulisanu verziju. DIPPER-11B je konkretan model iz rada Krishna i saradnika iz 2023. Sam postupak nema nužno napadački cilj.
+- U ETH-ovom SynthID-Text ispitivanju iz 2024. Llama2-7B pravi tekst sa žigom, DIPPER-11B ga preformuliše, a lokalni detektor proverava žig. Parafrazer ne dobija ključ detektora. Ovo ispitivanje ne predstavlja proveru trenutnog Geminija: https://www.sri.inf.ethz.ch/blog/probingsynthid
 - U tekstualnom napadu menjaju se [[Token|tokeni]] i njihovi [[Kontekst|konteksti]], pa se menja i obrazac g-vrednosti. Generisanje parafraze ne garantuje zaobilaženje provere.
 - [[Semantička sličnost]] pomaže proceni značenja, a [[Vernost izvornom tekstu]] proveri informacija koje parafraza prenosi.
 - Postojeća beleška [[Napad regeneracijom]] opisuje širu ideju ponovnog pravljenja sadržaja. Ova beleška opisuje jezičku operaciju koja se može primeniti i izvan detekcije.

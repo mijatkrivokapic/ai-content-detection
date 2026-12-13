@@ -30,21 +30,13 @@ Kod teksta predstavljam osnovni napad samostalnim preformulisanjem. ETH opisuje 
 
 ## 4. Parafraziranje
 
-Okvirno vreme: 65 s.
+Okvirno vreme: 75 s.
 
-Nalog „meštanin“ može da preformuliše izveštaj pre slanja. U primeru ostaju isti grad, uzrok i broj stabala, ali se reči i njihov redosled razlikuju. To je željeni rezultat parafraziranja.
+Parafrazer je sistem koji izvršava preformulisanje. DIPPER je konkretan model za taj zadatak. U referentnom ETH ispitivanju Llama2-7B sa SynthID-Text-om pravi označeni tekst, DIPPER-11B ga preformuliše, a lokalni detektor proverava žig. Napad ne dobija ključ koji provera koristi. Nalog „meštanin“ može da preformuliše izveštaj pre slanja. U primeru ostaju isti grad, uzrok i broj stabala, ali se reči i njihov redosled razlikuju. To je željeni rezultat parafraziranja.
 
 Promena tri stabla u pet nije verna parafraza. Samo zamena ponekog sinonima takođe ne mora dovoljno oslabiti žig. DIPPER može da obrađuje duže odlomke i kontroliše jačinu preformulisanja. Naši srpski primeri služe za objašnjenje i nisu izlazi iz objavljenog engleskog eksperimenta.
 
-## 5. Parafrazer
-
-Okvirno vreme: 50 s.
-
-Parafraziranje je postupak, a parafrazer alat koji ga izvršava. DIPPER je naziv konkretnog modela za preformulisanje iz rada Krishna i saradnika. Može da menja izbor reči i redosled sadržaja u odlomku.
-
-Važno je razlikovati tri uloge. Prvi model napravi označeni tekst. Drugi dobije gotov tekst i napiše ga drugačije. Treći proverava žig. Parafrazeru za ovaj osnovni napad nije potreban ključ. Lokalna provera u istraživanju koristi odgovarajući ključ, ali ga napad ne dobija.
-
-## 6. Novi tokeni menjaju obrazac žiga
+## 5. Novi tokeni menjaju obrazac žiga
 
 Okvirno vreme: 60 s.
 
@@ -52,7 +44,7 @@ Iz kolegine prezentacije znamo da g-vrednost zavisi od ključa, tekućeg tokena,
 
 Kada parafrazer promeni reči i njihov redosled, menja i lokalne kontekste. Detektor na preformulisanom tekstu zato računa druge g-vrednosti, koje više ne moraju pokazivati stari obrazac. Na slajdu su reči radi čitljivosti. Prava tokenizacija može ih drugačije podeliti. Ne tvrdimo da svaka parafraza uklanja žig ili da je svaka nova ocena tačno 0,5.
 
-## 7. Semantička sličnost
+## 6. Semantička sličnost
 
 Okvirno vreme: 60 s.
 
@@ -60,7 +52,7 @@ Semantički ovde znači u vezi sa značenjem. Dve rečenice mogu koristiti razli
 
 Automatske mere mogu porediti vektore obeležja tekstova, što je pojam iz postojeće baze. ETH pri oceni preformulisanja koristi P-SP. Sam visok rezultat ne garantuje očuvanje svakog broja, imena ili negacije. Zato uvodimo sledeći, odvojen pojam: vernost izvoru.
 
-## 8. Vernost izvornom tekstu
+## 7. Vernost izvornom tekstu
 
 Okvirno vreme: 60 s.
 
@@ -68,7 +60,7 @@ Rečenice o tri stabla i pet stabala mogu delovati vrlo slično, a da jedna važ
 
 Vernost znači slaganje sa datim izvorom. Ako izvor sadrži lažan izveštaj, verna parafraza može preneti istu laž. Zato ova provera ne potvrđuje stvarni događaj. Pojam preuzimamo iz istraživanja vernosti generisanog teksta i primenjujemo ga na parafraze, umesto da svaku sličnu rečenicu automatski smatramo dobrom.
 
-## 9. Šta je pokazao tekstualni eksperiment
+## 8. Šta je pokazao tekstualni eksperiment
 
 Okvirno vreme: 75 s.
 
@@ -76,7 +68,7 @@ ETH-ov izveštaj iz decembra 2024. navodi uspeh iznad 90 procenata za preformuli
 
 Generator je Llama2-7B sa SynthID-Text-om, a parafrazer DIPPER-11B. Tekstovi imaju prosečno oko hiljadu tokena pre i devetsto posle preformulisanja. Uspeh traži dobru parafrazu prema P-SP meri i negativan nalaz pri ciljnoj stopi lažno pozitivnih nalaza 0,1%. To ne dokazuje isti uspeh na današnjoj internoj Googleovoj proveri tekstova iz Geminija. Rad o DIPPER-u je iz 2023, dok je konkretan SynthID test naknadno ETH-ovo ispitivanje iz 2024.
 
-## 10. UnMarker spaja tri vrste obrade
+## 9. UnMarker spaja tri vrste obrade
 
 Okvirno vreme: 70 s.
 
@@ -84,13 +76,21 @@ Prelazimo sa izveštaja na fotografiju. UnMarker traži promene koje narušavaju
 
 Prva faza remeti prostorni raspored. Direktne promene povećavaju razliku Furijeovih koeficijenata. Filteri omogućavaju usklađene promene susednih piksela koje zahvataju sporije promene slike. Pri tome se koriste lokalni proseci i medijane. Objasniću svrhu tih delova, bez izvođenja svih formula. Hipotezu autora o nosaču žiga ne predstavljamo kao dokaz o svim mogućim žigovima niti kao otkrivenu tajnu strukturu SynthID-a.
 
-## 11. Perceptivno rastojanje
+## 10. Perceptivno rastojanje
 
 Okvirno vreme: 60 s.
 
 Bez zahteva za kvalitetom bilo bi lako uništiti sliku i zajedno sa njom tragove. Koristan napad treba da sačuva upotrebljiv sadržaj. Zato se meri razlika početne slike i kandidata.
 
 Perceptivne mere poput LPIPS koriste obeležja iz mreže i pokušavaju da prate ljudsko opažanje. UnMarker ih koristi kao ograničenje, uz dodatne uslove. Mali rezultat ne garantuje da niko neće primetiti oštećenje. Zato se gledaju i izlazne slike. Ovo je slična uloga kao kontrola značenja kod teksta, ali meri drugi aspekt sadržaja.
+
+## 11. Budžet izmene
+
+Okvirno vreme: 40 s.
+
+Prethodni pojam daje meru razlike dve slike. Budžet određuje koliko te razlike dopuštamo. Time objašnjavamo zašto napad ne može slobodno da izbriše celu sliku kako bi uklonio žig. Brojevi na slajdu su izmišljeni radi računanja, bez univerzalnog LPIPS praga.
+
+UnMarker traži izmene unutar granica vezanih za izgled, a u nekim fazama dodaje i ograničenje razlike piksela. Prekoračenje u optimizaciji izaziva kaznu koja vodi dalju pretragu. Ovo ograničenje se proverava prema početnoj slici. Prag odluke detektora ima drugu ulogu: iz ocene određuje nalaz žiga. Veći budžet proširuje dozvoljene izmene, bez garancije uspeha napada ili nevidljivosti oštećenja.
 
 ## 12. Spektralni gubitak
 

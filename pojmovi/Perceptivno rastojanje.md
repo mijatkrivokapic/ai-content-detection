@@ -12,7 +12,7 @@ Perceptivno rastojanje je brojčana mera razlike između dva primerka slike koja
 Sudija poredi fotografiju kocke sa blago posvetljenom i jako zamućenom kopijom. Posvetljena može promeniti mnogo piksela, a sačuvati jasno vidljive tačke. Zamućena može otežati njihovo brojanje. Perceptivna mera treba da odrazi takvu razliku u izgledu.
 
 ## Primer
-Vidik poredi referentnu fotografiju sa kandidatom iz napada. Postupak sme snažnije menjati nevažnu teksturu, ali dobija veću kaznu ako pokvari obrise stabala i automobila. Gornja granica rastojanja ograničava razliku slika i razlikuje se od [[Prag odluke|praga odluke]] kojim portal proverava žig.
+Vidik poredi referentnu fotografiju sa kandidatom iz napada. Postupak sme snažnije menjati nevažnu teksturu, ali dobija veću kaznu ako pokvari obrise stabala i automobila. [[Budžet izmene]] ograničava dozvoljenu razliku slika i razlikuje se od [[Prag odluke|praga odluke]] kojim portal proverava žig.
 
 ## Kontraprimer
 **Agencija Vidik.** Ocena „verovatno generisana: 0,9“ nije perceptivno rastojanje: opisuje poreklo jednog primerka, a ne razliku između dve slike.

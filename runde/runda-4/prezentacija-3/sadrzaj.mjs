@@ -15,8 +15,8 @@ export const sources = {
 };
 
 export const concepts = [
- 'Napad bez upita','Parafraziranje','Parafrazer','Semantička sličnost','Vernost izvornom tekstu',
- 'Perceptivno rastojanje','Spektralni gubitak','Optimizabilni filter','Filtriranje uz očuvanje ivica','Stopa uspeha napada',
+ 'Napad bez upita','Parafraziranje','Semantička sličnost','Vernost izvornom tekstu',
+ 'Perceptivno rastojanje','Budžet izmene','Spektralni gubitak','Optimizabilni filter','Filtriranje uz očuvanje ivica','Stopa uspeha napada',
 ];
 
 export const slides = [
@@ -40,21 +40,13 @@ export const slides = [
  'Zamislite da posle svake izmene pitamo detektor da li još vidi žig. Takvi odgovori bi mogli da vode sledeći korak. Ovde biramo postupke koji takvu petlju ne zahtevaju. Napadač može da računa ili koristi drugi model, a da ne poziva ciljni detektor.',
  'Kod teksta predstavljam osnovni napad samostalnim preformulisanjem. ETH opisuje i jači napad potpomognut učenjem obrasca žiga, ali ga ovde ne obrađujemo. UnMarker takođe ne koristi povratnu informaciju ciljnog detektora. Istraživač ipak mora da proveri gotov izlaz da bi izmerio uspeh.',
  ],sourceKeys:['eth','paper']},
- {title:'Parafraziranje',concept:1,visual:'paraphrase',seconds:65,
+ {title:'Parafraziranje',concept:1,visual:'paraphrase',seconds:75,
  body:'Isti sadržaj izražavamo drugim rečima ili drugačijom konstrukcijom rečenice, uz očuvanje značenja.',
- example:'U obe verzije ostaju isti grad, broj stabala i uzrok događaja.',
+ example:'DIPPER je parafrazer: sistem koji preformuliše gotov tekst. U našem primeru ostaju isti grad, broj stabala i uzrok događaja.',
  takeaway:'Menjamo način izražavanja, a proveravamo da li informacije ostaju iste',
  notes:[
- 'Nalog „meštanin“ može da preformuliše izveštaj pre slanja. U primeru ostaju isti grad, uzrok i broj stabala, ali se reči i njihov redosled razlikuju. To je željeni rezultat parafraziranja.',
+ 'Parafrazer je sistem koji izvršava preformulisanje. DIPPER je konkretan model za taj zadatak. U referentnom ETH ispitivanju Llama2-7B sa SynthID-Text-om pravi označeni tekst, DIPPER-11B ga preformuliše, a lokalni detektor proverava žig. Napad ne dobija ključ koji provera koristi. Nalog „meštanin“ može da preformuliše izveštaj pre slanja. U primeru ostaju isti grad, uzrok i broj stabala, ali se reči i njihov redosled razlikuju. To je željeni rezultat parafraziranja.',
  'Promena tri stabla u pet nije verna parafraza. Samo zamena ponekog sinonima takođe ne mora dovoljno oslabiti žig. DIPPER može da obrađuje duže odlomke i kontroliše jačinu preformulisanja. Naši srpski primeri služe za objašnjenje i nisu izlazi iz objavljenog engleskog eksperimenta.',
- ],sourceKeys:['dipper','eth']},
- {title:'Parafrazer',concept:2,visual:'paraphraser',seconds:50,
- body:'Sistem koji za ulazni tekst proizvodi preformulisanu verziju. Može biti poseban model ili jezički model sa zadatkom preformulisanja.',
- example:'U ETH eksperimentu Llama2-7B sa SynthID-Text-om pravi tekst, DIPPER-11B ga preformuliše, a detektor proverava žig.',
- takeaway:'Generator, parafrazer i detektor imaju različite zadatke',
- notes:[
- 'Parafraziranje je postupak, a parafrazer alat koji ga izvršava. DIPPER je naziv konkretnog modela za preformulisanje iz rada Krishna i saradnika. Može da menja izbor reči i redosled sadržaja u odlomku.',
- 'Važno je razlikovati tri uloge. Prvi model napravi označeni tekst. Drugi dobije gotov tekst i napiše ga drugačije. Treći proverava žig. Parafrazeru za ovaj osnovni napad nije potreban ključ. Lokalna provera u istraživanju koristi odgovarajući ključ, ali ga napad ne dobija.',
  ],sourceKeys:['dipper','eth']},
  {title:'Novi tokeni menjaju obrazac žiga',kicker:'TEKST, ZAŠTO NAPAD MOŽE DA DELUJE',visual:'contexts',seconds:60,
  takeaway:'Isti ključ uz drugi kontekst može dati druge g-vrednosti',
@@ -62,7 +54,7 @@ export const slides = [
  'Iz kolegine prezentacije znamo da g-vrednost zavisi od ključa, tekućeg tokena, poslednjih nekoliko tokena i sloja turnira. Originalni tekst nastao je izborima koji favorizuju povoljne g-vrednosti. To stvara statistički trag.',
  'Kada parafrazer promeni reči i njihov redosled, menja i lokalne kontekste. Detektor na preformulisanom tekstu zato računa druge g-vrednosti, koje više ne moraju pokazivati stari obrazac. Na slajdu su reči radi čitljivosti. Prava tokenizacija može ih drugačije podeliti. Ne tvrdimo da svaka parafraza uklanja žig ili da je svaka nova ocena tačno 0,5.',
  ],sourceKeys:['text','eth']},
- {title:'Semantička sličnost',concept:3,visual:'semanticText',seconds:60,
+ {title:'Semantička sličnost',concept:2,visual:'semanticText',seconds:60,
  body:'Stepen bliskosti značenja dva teksta. Različite reči mogu izražavati vrlo sličan sadržaj.',
  example:'Vidik poredi značenje početnog i preformulisanog izveštaja, čak i kada se reči i njihov redosled razlikuju.',
  takeaway:'Automatska mera sličnosti daje procenu koju treba proveriti na važnim detaljima',
@@ -70,7 +62,7 @@ export const slides = [
  'Semantički ovde znači u vezi sa značenjem. Dve rečenice mogu koristiti različite reči, a opisivati istu situaciju. Takvo poređenje nam treba da napad ne bi bio samo brisanje ili zamena celog izveštaja nepovezanim sadržajem.',
  'Automatske mere mogu porediti vektore obeležja tekstova, što je pojam iz postojeće baze. ETH pri oceni preformulisanja koristi P-SP. Sam visok rezultat ne garantuje očuvanje svakog broja, imena ili negacije. Zato uvodimo sledeći, odvojen pojam: vernost izvoru.',
  ],sourceKeys:['semantic','eth']},
- {title:'Vernost izvornom tekstu',concept:4,visual:'faithfulness',seconds:60,
+ {title:'Vernost izvornom tekstu',concept:3,visual:'faithfulness',seconds:60,
  body:'Izmenjeni tekst prenosi informacije potkrepljene izvornikom, bez dodavanja nepotkrepljenih tvrdnji ili protivrečenja izvoru.',
  example:'Izvor navodi tri stabla u Čačku. Preformulisan tekst mora sačuvati taj broj i mesto, čak i kada ocena sličnosti ostane visoka.',
  takeaway:'Vernost proveravamo prema izvoru, a istinitost događaja prema spoljnim dokazima',
@@ -90,7 +82,7 @@ export const slides = [
  'Prelazimo sa izveštaja na fotografiju. UnMarker traži promene koje narušavaju signal žiga, a ograničava promenu izgleda. U punom CHL postupku kombinuje blago centralno isecanje, direktne promene piksela i optimizovane filtere.',
  'Prva faza remeti prostorni raspored. Direktne promene povećavaju razliku Furijeovih koeficijenata. Filteri omogućavaju usklađene promene susednih piksela koje zahvataju sporije promene slike. Pri tome se koriste lokalni proseci i medijane. Objasniću svrhu tih delova, bez izvođenja svih formula. Hipotezu autora o nosaču žiga ne predstavljamo kao dokaz o svim mogućim žigovima niti kao otkrivenu tajnu strukturu SynthID-a.',
  ],sourceKeys:['paper']},
- {title:'Perceptivno rastojanje',concept:5,visual:'perceptual',seconds:60,
+ {title:'Perceptivno rastojanje',concept:4,visual:'perceptual',seconds:60,
  body:'Brojčana mera razlike dve slike koja nastoji da prati promenu izgleda koju primećuje čovek.',
  example:'Vidik poredi početnu i obrađenu fotografiju. Napad dobija kaznu ako previše pokvari izgled stabala i automobila.',
  takeaway:'Granica sličnosti ograničava kvarenje slike tokom napada',
@@ -98,6 +90,14 @@ export const slides = [
  'Bez zahteva za kvalitetom bilo bi lako uništiti sliku i zajedno sa njom tragove. Koristan napad treba da sačuva upotrebljiv sadržaj. Zato se meri razlika početne slike i kandidata.',
  'Perceptivne mere poput LPIPS koriste obeležja iz mreže i pokušavaju da prate ljudsko opažanje. UnMarker ih koristi kao ograničenje, uz dodatne uslove. Mali rezultat ne garantuje da niko neće primetiti oštećenje. Zato se gledaju i izlazne slike. Ovo je slična uloga kao kontrola značenja kod teksta, ali meri drugi aspekt sadržaja.',
  ],sourceKeys:['lpips','paper']},
+ {title:'Budžet izmene',concept:5,visual:'budget',seconds:40,
+ body:'Unapred zadato ograničenje koliko izmenjeni sadržaj sme da odstupi od početnog, prema izabranoj meri razlike.',
+ example:'Ilustracija: dozvoljeno rastojanje je do 0,05. Kandidat sa 0,04 zadovoljava ograničenje, a onaj sa 0,08 ga prekoračuje.',
+ takeaway:'Veći budžet dopušta jače izmene i zahteva pažljiviju proveru kvaliteta',
+ notes:[
+ 'Prethodni pojam daje meru razlike dve slike. Budžet određuje koliko te razlike dopuštamo. Time objašnjavamo zašto napad ne može slobodno da izbriše celu sliku kako bi uklonio žig. Brojevi na slajdu su izmišljeni radi računanja, bez univerzalnog LPIPS praga.',
+ 'UnMarker traži izmene unutar granica vezanih za izgled, a u nekim fazama dodaje i ograničenje razlike piksela. Prekoračenje u optimizaciji izaziva kaznu koja vodi dalju pretragu. Ovo ograničenje se proverava prema početnoj slici. Prag odluke detektora ima drugu ulogu: iz ocene određuje nalaz žiga. Veći budžet proširuje dozvoljene izmene, bez garancije uspeha napada ili nevidljivosti oštećenja.',
+ ],sourceKeys:['paper']},
  {title:'Spektralni gubitak',concept:6,visual:'spectral',seconds:65,
  body:'Funkcija gubitka koja meri razliku slika u frekvencijskom prikazu ili preko osobina povezanih sa njihovim frekvencijskim razlikama.',
  example:'UnMarker u jednoj fazi povećava razliku Furijeovih koeficijenata, dok ograničenje izgleda čuva sličnost slika.',

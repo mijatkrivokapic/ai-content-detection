@@ -29,6 +29,7 @@ Izraz „vernost izvornom tekstu“ izabran je radi jasnog razlikovanja od posto
 [A. Kassis i U. Hengartner, UnMarker: A Universal Attack on Defensive Image Watermarking, IEEE S&P 2025](https://arxiv.org/abs/2405.08363), DOI 10.1109/SP61157.2025.00005. Korišćena je autorska verzija arXiv:2405.08363v2.
 
 - Odeljak 3: odsustvo odgovora ciljnog detektora tokom pripreme napada. Završno merenje ostaje odvojeno.
+- Odeljak 5, jednačine 1, 3 i 5: budžet izmene ograničava odstupanje od početnog sadržaja izabranom merom. Odeljak 5.1 koristi izraz perturbation budget. Primer 0,04 / 0,05 / 0,08 na slajdu 11 je didaktički, bez tvrdnje o univerzalnim pragovima LPIPS-a.
 - Odeljak 5.1: direktne promene piksela i Direct Fourier Loss, zbir apsolutnih vrednosti razlika kompleksnih Furijeovih koeficijenata. To nije samo razlika amplituda.
 - Odeljci 5.2.1–5.2.3: optimizabilni filteri, težine susedstva i dodatni uticaj razlike boja radi očuvanja ivica.
 - Odeljak 5.2.4: niskofrekvencijska faza koristi lokalne proseke i lokalne medijane. Sažetak nije predstavljen kao samo primena DFL-a na niže frekvencije.
