@@ -24,6 +24,9 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 - piksel, kanal boje
 - sadržaj (tekst, slika, audio, video)
 - standardna devijacija
+- matrica, aritmetička sredina i ponderisani prosek
+- optimizacija funkcije gubitka, gradijent
+- lokalna medijana
 
 ## Konvencije
 - Termin **primerak** (sample, instance) označava jednu jedinicu sadržaja (tekst, slika, audio ili video zapis). Termin „primer“ se ne koristi u tom značenju, jer je rezervisan za odeljak Primer u beleškama.
@@ -74,6 +77,10 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 
 - 2026-12-05 (uredničke ispravke, runda 3): U belešci Agregacija dokaza kontraprimer se zasniva na jednom bacanju, a ne na bloku; razjašnjeno je da su i zbir i maksimum oblici agregacije. Zadržani su opšti jednostavni primeri prezentacije 1 kao navedeni izuzeci. Otvoreno pitanje o delimično generisanom sadržaju ažurirano je jer je postupak lokalizacije sada obrađen.
 - 2026-12-05 (urednici, runda 3): Obe prezentacije sa ispravkama iz PR-ova #8 i #9 objedinjene su na grani `urednici-runda-3` i integrisane u `main`. Usklađeni su primeri detektora fotografija A i B, smer praga u beleškama o greškama i razlika između rekonstrukcije kod AEROBLADE i DIRE; uklonjeni su neprecizni „zero-shot“ aliasi. Dodati su pregled runde i urednički izveštaj.
+
+- 2026-12-13, prezentacija 3 runde 4: uvedeno je deset novih pojmova za analizu UnMarker-a: [[Semantički žig]], [[Univerzalni napad na žig]], [[Napad bez upita]], [[Adverzarijalna perturbacija]], [[Perceptivno rastojanje]], [[Spektralni gubitak]], [[Optimizabilni filter]], [[Filtriranje uz očuvanje ivica]], [[Usrednjavanje po blokovima]] i [[Stopa uspeha napada]]. Nazivi i aliasi provereni su prema 103 pojma iz main grane i prezentacija 1 i 2 runde 4. Postojeća predznanja ne definišu se ponovo.
+- 2026-12-13, prezentacija 3 runde 4: „univerzalan“ znači primenljivost istog postupka na različite šeme žiga, a ne jednu istu perturbaciju za sve slike. „Semantički“ prati podelu iz rada UnMarker i nije sinonim za naučeni žig. Dodati su primeri fotografije kocke i lokalnog ispitivanja otpornosti u Vidiku. Brojevi iz tih primera odvojeni su od objavljenih rezultata.
+- 2026-12-13, prezentacija 3 runde 4: rezultat za SynthID iz autorskog repozitorijuma (79% prijavljenog uspeha, uz osporavanje Google DeepMind-a) odvojen je od rezultata sedam otvorenih šema iz rada. Prezentacija obrađuje slike i ne prenosi te rezultate na SynthID-Text, zvuk ili sve novije verzije proizvoda.
 
 ## Otvorena pitanja
 - Pohlepni izbor: beleška [[Uzorkovanje]] ga tumači kao granični slučaj uzorkovanja, a beleška [[Strategija izbora tokena]] kaže da nije uzorkovanje. Treba usvojiti jedno tumačenje.

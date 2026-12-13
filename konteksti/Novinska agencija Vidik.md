@@ -28,6 +28,8 @@ Vidik je izmišljena novinska agencija koja prikuplja fotografije, video snimke,
 - **Eksperimentalni detektori zasnovani na rekonstrukciji**: za fotografije za koje se sumnja da potiču od difuzionog modela agencija ispituje AEROBLADE, koji meri grešku rekonstrukcije autoenkodera modela slika iz teksta, i DIRE, koji fotografiju inverzijom vraća u šum i iz njega je ponovo generiše.
 
 ### Podaci
+- **Referentna fotografija za ispitivanje žiga**: fotografija drveća palog na automobile koju je napravio javni četbot, kao u prezentaciji 2 runde 4. Portal proizvođača pre obrade potvrđuje žig. Redakcija čuva početnu kopiju i poredi je sa radnim kopijama iz ispitivanja otpornosti.
+- **Lokalno ispitivanje otpornosti**: redakcija u kontrolisanom ogledu obrađuje radne kopije referentnih fotografija, bez ključa ili internih težina provere. Tokom obrade ne poziva portal. Po završetku meri rezultate i vizuelni kvalitet. Brojevi ovih primera su ilustrativni, a objavljeni rezultati UnMarker-a navode se odvojeno.
 - **Izveštaji dopisnika**: tekstovi koje dopisnici pišu sa terena, najčešće o saobraćajnim nesrećama na putevima i nevremenu; imaju prepoznatljiv rečnik (npr. „u krivini“).
 - **Arhiva primljenih fotografija**: oko 40 000 fotografija koje su građani poslali preko prijemnog portala; pretežno noćni i mutni snimci telefonom sa mesta saobraćajnih nesreća i nevremena.
 
