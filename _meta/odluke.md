@@ -29,6 +29,10 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 - kriptografska heš funkcija (heš)
 - metapodaci (fajla)
 - pseudoslučajna vrednost
+- matrica, aritmetička sredina i ponderisani prosek
+- optimizacija funkcije gubitka, gradijent
+- lokalna medijana
+- ugao između vektora i trigonometrijski kosinus
 
 ## Konvencije
 - Termin **primerak** (sample, instance) označava jednu jedinicu sadržaja (tekst, slika, audio ili video zapis). Termin „primer“ se ne koristi u tom značenju, jer je rezervisan za odeljak Primer u beleškama.
@@ -86,6 +90,16 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 - 2026-12-13 (runda 4, prezentacija 2): [[Neodređen nalaz]] uvodi treći ishod provere, kao proširenje binarnog detektora najavljeno 2026-11-13; beleške [[Detektor]] i [[Prag odluke]] nisu menjane.
 - 2026-12-13 (runda 4, prezentacija 2): [[Žig bez izobličenja]] i [[Preskakanje ponovljenog konteksta]] definisani su na nivou jednog primerka, kao u SynthID-Text (u izvoru single-sequence non-distortion, K = 1); ostali nivoi navedeni su u napomenama. Preskače se kada se ponovi kontekst, a ne par kontekst i token, što je provereno u radu i u kodu synthid-text.
 - 2026-12-13 (runda 4, prezentacija 2): Kontekst Kocka dopunjen je elementima Turnirski program (podrazumevano bez preskakanja ponovljenog konteksta), Dvostruko pravilo provere, Zaglavlje zapisnika i Naučeni par programa. Kontekst Novinska agencija Vidik dopunjen je javnim četbotom, portalom za proveru porekla, nalogom „meštanin“, službenim telefonima dopisnika i ručnom proverom.
+
+
+- 2026-12-13, prezentacija 3 runde 4, preuređena verzija: obrađuje jedan tekstualni napad, preformulisanje pomoću DIPPER-a, i jedan slikovni napad, UnMarker. Ukupno deset novih pojmova: [[Napad bez upita]], [[Parafraziranje]], [[Semantička sličnost]], [[Kosinusna sličnost]], [[Perceptivno rastojanje]], [[Budžet izmene]], [[Spektralni gubitak]], [[Optimizabilni filter]], [[Filtriranje uz očuvanje ivica]] i [[Stopa uspeha napada]]. Četiri ranije predložene beleške van novog izbora uklonjene su samo sa ove grane, a ostaju u istoriji Gita.
+- 2026-12-13, prezentacija 3 runde 4: nazivi i aliasi provereni su prema 103 pojma sa main grane i grana prezentacija 1 i 2 runde 4. Parafraziranje imenuje jezičku operaciju, parafrazer sistem koji je izvršava, a postojeći napad uklanjanjem njen mogući napadački cilj. Semantička sličnost opisuje bliskost značenja, dok kosinusna sličnost određuje konkretnu matematičku meru poređenja vektorskih prikaza. Primeri ostaju u Kocki i Vidiku.
+- 2026-12-13, prezentacija 3 runde 4: DIPPER je alat iz rada iz 2023, a konkretno ispitivanje SynthID-Text-a potiče iz ETH-ove objave iz 2024, na lokalnom Llama2-7B modelu. Prikazana je osnovna parafraza bez prethodnog učenja obrasca žiga. Rezultati nisu predstavljeni kao napad na trenutnu internu Googleovu proveru tekstova iz Geminija. Kontekst dopunjen opisom bacanja i referentnim tekstom.
+- 2026-12-13, prezentacija 3 runde 4: za slike su odvojeni prijavljenih 79% uspeha iz repozitorijuma autora UnMarker-a, uz osporavanje Google DeepMind-a, i 100% za UnMarker na 20 slika u tabeli 4 rada MarkNull iz 2026. MarkNull se navodi samo kao izvor dodatnog testa. Brojevi različitih eksperimenata i medijuma nisu direktna rang-lista uspešnosti.
+
+- 2026-12-13, prezentacija 3 runde 4, dorada izbora pojmova: objašnjenje parafrazera i DIPPER-a spojeno je sa [[Parafraziranje|parafraziranjem]], bez zasebne beleške o parafrazeru. Umesto nje uveden je [[Budžet izmene]], ograničenje dozvoljenog odstupanja sadržaja prema izabranoj meri. [[Perceptivno rastojanje]] meri razliku, a budžet određuje njenu dozvoljenu granicu. Izvor je UnMarker, odeljak 5 i jednačine 1, 3 i 5. Prezentacija ostaje na 10 novih pojmova, 18 slajdova i planu 16 minuta i 50 sekundi.
+
+- 2026-12-14, prezentacija 3 runde 4: na zahtev prezentera zasebni pojam vernosti izvornom tekstu zamenjen je pojmom [[Kosinusna sličnost]]. Novi slajd prikazuje dva didaktička vektora i vezu sa P-SP modelom iz rada Wieting i dr. (EMNLP 2022, odeljci 3 i 4). Napomene o proveri važnih podataka ostaju uz [[Parafraziranje|parafraziranje]] i [[Semantička sličnost|semantičku sličnost]], bez tvrdnje da je ETH koristio zaseban sistem za proveru svake tvrdnje. Deset novih pojmova, 18 slajdova i plan 16:50 ostaju usklađeni. Primeri dopunjeni u Kocki i Vidiku.
 
 ## Otvorena pitanja
 - Pohlepni izbor: beleška [[Uzorkovanje]] ga tumači kao granični slučaj uzorkovanja, a beleška [[Strategija izbora tokena]] kaže da nije uzorkovanje. Treba usvojiti jedno tumačenje.
