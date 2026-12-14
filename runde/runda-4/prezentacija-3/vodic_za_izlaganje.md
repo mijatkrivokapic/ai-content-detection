@@ -50,15 +50,15 @@ Okvirno vreme: 60 s.
 
 Semantički ovde znači u vezi sa značenjem. Dve rečenice mogu koristiti različite reči, a opisivati istu situaciju. Takvo poređenje nam treba da napad ne bi bio samo brisanje ili zamena celog izveštaja nepovezanim sadržajem.
 
-Automatske mere mogu porediti vektore obeležja tekstova, što je pojam iz postojeće baze. ETH pri oceni preformulisanja koristi P-SP. Sam visok rezultat ne garantuje očuvanje svakog broja, imena ili negacije. Zato uvodimo sledeći, odvojen pojam: vernost izvoru.
+Automatske mere mogu porediti vektore obeležja tekstova, što je pojam iz postojeće baze. ETH pri oceni preformulisanja koristi P-SP, koji poredi tekstualne vektore kosinusnom sličnošću. Sledeći slajd objašnjava tu meru. Sam visok rezultat ne garantuje očuvanje svakog broja, imena ili negacije.
 
-## 7. Vernost izvornom tekstu
+## 7. Kosinusna sličnost
 
 Okvirno vreme: 60 s.
 
-Rečenice o tri stabla i pet stabala mogu delovati vrlo slično, a da jedna važna informacija bude promenjena. Uredniku je to bitno. Pri proveri parafraze posebno proveravamo mesto, brojeve, učesnike i negacije.
+Vektore zamislite kao strelice iz iste početne tačke. Posmatramo ugao između njih. Kada pokazuju u istom smeru, kosinus je jedan. Pod pravim uglom je nula, a pri suprotnim smerovima minus jedan. Dužina strelice sama po sebi ne menja ovu sličnost.
 
-Vernost znači slaganje sa datim izvorom. Ako izvor sadrži lažan izveštaj, verna parafraza može preneti istu laž. Zato ova provera ne potvrđuje stvarni događaj. Pojam preuzimamo iz istraživanja vernosti generisanog teksta i primenjujemo ga na parafraze, umesto da svaku sličnu rečenicu automatski smatramo dobrom.
+Na crtežu su dva didaktička vektora sa po dve komponente, oba dužine jedan, pa je rezultat 0,8. To nisu izmereni embedding vektori srpskih rečenica. U P-SP modelu tekstualni prikaz nastaje prosekom naučenih vektora delova reči, a par tekstova se poredi kosinusnom sličnošću. Viši rezultat podržava procenu bliskosti značenja u tom modelu, uz proveru važnih detalja. Sama negativna ocena ne znači da rečenice tvrde logičke suprotnosti. Za nulti vektor ova mera nije definisana.
 
 ## 8. Šta je pokazao tekstualni eksperiment
 
@@ -136,7 +136,7 @@ Drugi navod je kasniji rad MarkNull iz 2026. Njegovi autori testiraju više meto
 
 Okvirno vreme: 60 s.
 
-Tekstualni napad menja formulacije, pa čuvamo smisao i vernost izvoru. Slikovni napad menja brojčani zapis, pa čuvamo izgled i važne detalje. Oba proveravamo na sadržaju poznatog porekla i odvajamo broj uspeha od kvaliteta izlaza.
+Tekstualni napad menja formulacije, pa procenjujemo sličnost značenja i proveravamo važne podatke. Slikovni napad menja brojčani zapis, pa čuvamo izgled i važne detalje. Oba proveravamo na sadržaju poznatog porekla i odvajamo broj uspeha od kvaliteta izlaza.
 
 Vidik može da traži izvorni fajl, druge izveštaje i snimke, proveru pošiljaoca i dodatne detektore. Preformulisan AI tekst i dalje je preformulisan AI tekst čak i ako konkretan žig nije otkriven. Verno prenošenje izmišljene vesti takođe ne potvrđuje da se događaj desio. Rezultate lokalnog SynthID-Text eksperimenta ne preslikavamo na trenutnu Googleovu internu proveru.
 

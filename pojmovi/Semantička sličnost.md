@@ -19,6 +19,7 @@ Vidik poredi početni izveštaj o nevremenu i izlaz parafrazera. Rečenice o sta
 
 ## Napomene
 - Veća vrednost izabrane mere obično označava veću sličnost, ali skale različitih mera nisu nužno uporedive.
-- Visoka automatska ocena može propustiti važnu promenu broja ili imena. [[Vernost izvornom tekstu]] zato posmatramo odvojeno.
+- Visoka automatska ocena može propustiti važnu promenu broja, imena ili negacije. Važne informacije proveravamo i neposrednim poređenjem sa izvorom.
 - Sličnost značenja ne potvrđuje istinitost opisanog događaja.
+- P-SP poredi tekstualne vektore pomoću [[Kosinusna sličnost|kosinusne sličnosti]]. To je konkretna matematička mera, dok semantička sličnost opisuje bliskost značenja.
 - P-SP u ETH ispitivanju vezan je za konkretno podešavanje procene parafraza, a ne za univerzalan prag za sve jezike i tekstove.

@@ -69,7 +69,6 @@ const shortSources={
  eth:'Jovanović, Gloaguen i Vechev, ETH SRI Lab 2024, odeljak 4',
  dipper:'Krishna i dr., DIPPER, NeurIPS 2023',
  semantic:'Wieting i dr., EMNLP 2022',
- faithful:'Maynez i dr., ACL 2020',
  text:'Dathathri i dr., SynthID-Text, Nature 2024',
  paper:'Kassis i Hengartner, UnMarker, IEEE S&P 2025',
  repo:'autorski repozitorijum UnMarker, SynthID',
@@ -159,10 +158,25 @@ for (const d of slides) {
   const b=node(s,'U Čačku su stabla pala\nzbog nevremena.',665,369,525,93,C.white,C.blue,C.blue);arrow(s,a,b,'bottom','top');
   text(s,'Blisko značenje','Različita formulacija, blisko značenje',665,496,525,40,17,C.muted);break;
  }
- case 'faithfulness': {
-  panelHeading(s,'PROVERA PREMA IZVORNIKU',665,208,520,13);
-  [['Mesto','Čačak'],['Broj','tri stabla'],['Uzrok','nevreme']].forEach(([k,v],i)=>{text(s,'Proveravana informacija',k,665,261+i*69,180,38,18,C.muted);text(s,'Vrednost iz izvora',v,865,261+i*69,321,38,21,C.blue,true);});
-  text(s,'Neusaglašen broj','„Pet stabala“ menja podatak iz izvora',665,492,525,44,17,C.orange);break;
+ case 'cosine': {
+  panelHeading(s,'ILUSTRACIJA SA DVE KOMPONENTE',665,207,530,12);
+  const canvas={left:665,top:240,width:525,height:270};
+  function vector(label,ex,ey,color){
+   const sx=35,sy=230,dx=ex-sx,dy=ey-sy,ang=Math.atan2(dy,dx),len=15;
+   const a={x:ex-len*Math.cos(ang-.45),y:ey-len*Math.sin(ang-.45)};
+   const b={x:ex-len*Math.cos(ang+.45),y:ey-len*Math.sin(ang+.45)};
+   s.shapes.add({geometry:'custom',name:label,position:canvas,fill:'none',line:{fill:color,width:3.5},customPaths:[{width:525,height:270,commands:[{moveTo:{x:sx,y:sy}},{lineTo:{x:ex,y:ey}},{moveTo:a},{lineTo:{x:ex,y:ey}},{lineTo:b}]}]});
+  }
+  vector('Prvi ilustrativni vektor',395,230,C.blue);
+  vector('Drugi ilustrativni vektor',323,14,C.teal);
+  const angle=Math.atan2(.6,.8),radius=72;
+  const pts=Array.from({length:17},(_,i)=>({x:35+radius*Math.cos(i*angle/16),y:230-radius*Math.sin(i*angle/16)}));
+  s.shapes.add({geometry:'custom',name:'Ugao između vektora',position:canvas,fill:'none',line:{fill:C.muted,width:1.5},customPaths:[{width:525,height:270,commands:[{moveTo:pts[0]},...pts.slice(1).map(q=>({lineTo:q}))]}]});
+  text(s,'Prvi vektor','(1; 0)',1072,446,120,36,19,C.blue,true);
+  text(s,'Drugi vektor','(0,8; 0,6)',1009,251,190,40,19,C.teal,true);
+  text(s,'Oznaka ugla','ugao',788,421,100,32,15,C.muted);
+  text(s,'Početak vektora','0',681,474,25,28,13,C.muted);
+  text(s,'Rezultat ilustracije','Kosinusna sličnost = 0,8',711,511,480,39,22,C.blue,true,'center');break;
  }
  case 'textResults': {
   panelHeading(s,'PRIJAVLJEN USPEH PREFORMULISANJA',64,190,545,12);
@@ -232,7 +246,7 @@ for (const d of slides) {
  case 'compare': {
   panelHeading(s,'TEKST, PREFORMULISANJE',64,187,550,14);
   text(s,'Šta menjamo u tekstu','Menjamo tokene i kontekste',64,248,550,52,24,C.blue,true);
-  text(s,'Šta čuvamo u tekstu','Čuvamo značenje i proveravamo\nvernost informacijama iz izvora',64,327,550,100,21);
+  text(s,'Šta čuvamo u tekstu','Poredimo značenje preko vektora\ni proveravamo važne podatke',64,327,550,100,21);
   text(s,'Gde je testiran tekst','Prikazan lokalni SynthID-Text test',64,475,550,69,18,C.muted);
   panelHeading(s,'SLIKA, UNMARKER',665,187,550,14);
   text(s,'Šta menjamo u slici','Menjamo brojčani zapis slike',665,248,550,52,24,C.blue,true);

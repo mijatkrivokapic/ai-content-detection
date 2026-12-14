@@ -1,8 +1,7 @@
 export const sources = {
  eth: 'N. Jovanović, T. Gloaguen, M. Vechev, Probing Google DeepMind’s SynthID-Text Watermark, SRI Lab, ETH Zürich, 20.12.2024, odeljak 4. https://www.sri.inf.ethz.ch/blog/probingsynthid',
  dipper: 'K. Krishna i dr., Paraphrasing evades detectors of AI-generated text, but retrieval is an effective defense, NeurIPS 2023, odeljci 3 i 4. https://arxiv.org/abs/2303.13408',
- semantic: 'J. Wieting i dr., Paraphrastic Representations at Scale, EMNLP 2022, odeljci 1 i 2. https://aclanthology.org/2022.emnlp-demos.38/',
- faithful: 'J. Maynez i dr., On Faithfulness and Factuality in Abstractive Summarization, ACL 2020, odeljci 1 i 2. https://aclanthology.org/2020.acl-main.173/',
+ semantic: 'J. Wieting i dr., Paraphrastic Representations at Scale, EMNLP 2022, odeljci 3 i 4. https://aclanthology.org/2022.emnlp-demos.38/',
  text: 'S. Dathathri i dr., Scalable watermarking for identifying large language model outputs, Nature 2024, Watermark detection i Methods. https://pmc.ncbi.nlm.nih.gov/articles/PMC11499265/',
  paper: 'A. Kassis, U. Hengartner, UnMarker: A Universal Attack on Defensive Image Watermarking, IEEE S&P 2025, odeljci 3, 5 i 6. https://arxiv.org/abs/2405.08363',
  repo: 'Autorski repozitorijum UnMarker, odeljak Google SynthID, pristupljeno 13.12.2026. https://github.com/andrekassis/ai-watermark#news',
@@ -15,7 +14,7 @@ export const sources = {
 };
 
 export const concepts = [
- 'Napad bez upita','Parafraziranje','Semantička sličnost','Vernost izvornom tekstu',
+ 'Napad bez upita','Parafraziranje','Semantička sličnost','Kosinusna sličnost',
  'Perceptivno rastojanje','Budžet izmene','Spektralni gubitak','Optimizabilni filter','Filtriranje uz očuvanje ivica','Stopa uspeha napada',
 ];
 
@@ -60,16 +59,16 @@ export const slides = [
  takeaway:'Automatska mera sličnosti daje procenu koju treba proveriti na važnim detaljima',
  notes:[
  'Semantički ovde znači u vezi sa značenjem. Dve rečenice mogu koristiti različite reči, a opisivati istu situaciju. Takvo poređenje nam treba da napad ne bi bio samo brisanje ili zamena celog izveštaja nepovezanim sadržajem.',
- 'Automatske mere mogu porediti vektore obeležja tekstova, što je pojam iz postojeće baze. ETH pri oceni preformulisanja koristi P-SP. Sam visok rezultat ne garantuje očuvanje svakog broja, imena ili negacije. Zato uvodimo sledeći, odvojen pojam: vernost izvoru.',
+ 'Automatske mere mogu porediti vektore obeležja tekstova, što je pojam iz postojeće baze. ETH pri oceni preformulisanja koristi P-SP, koji poredi tekstualne vektore kosinusnom sličnošću. Sledeći slajd objašnjava tu meru. Sam visok rezultat ne garantuje očuvanje svakog broja, imena ili negacije.',
  ],sourceKeys:['semantic','eth']},
- {title:'Vernost izvornom tekstu',concept:3,visual:'faithfulness',seconds:60,
- body:'Izmenjeni tekst prenosi informacije potkrepljene izvornikom, bez dodavanja nepotkrepljenih tvrdnji ili protivrečenja izvoru.',
- example:'Izvor navodi tri stabla u Čačku. Preformulisan tekst mora sačuvati taj broj i mesto, čak i kada ocena sličnosti ostane visoka.',
- takeaway:'Vernost proveravamo prema izvoru, a istinitost događaja prema spoljnim dokazima',
+ {title:'Kosinusna sličnost',concept:3,visual:'cosine',seconds:60,
+ body:'Kosinus ugla između dva nenulta vektora. Isti smer daje 1, prav ugao 0, a suprotan smer −1.',
+ example:'Ilustracija: vektori (1; 0) i (0,8; 0,6) imaju kosinusnu sličnost 0,8. Tekstualne vektore možemo porediti na isti način.',
+ takeaway:'Kosinus 0,8 opisuje odnos vektora i ne predstavlja 80% verovatnoće',
  notes:[
- 'Rečenice o tri stabla i pet stabala mogu delovati vrlo slično, a da jedna važna informacija bude promenjena. Uredniku je to bitno. Pri proveri parafraze posebno proveravamo mesto, brojeve, učesnike i negacije.',
- 'Vernost znači slaganje sa datim izvorom. Ako izvor sadrži lažan izveštaj, verna parafraza može preneti istu laž. Zato ova provera ne potvrđuje stvarni događaj. Pojam preuzimamo iz istraživanja vernosti generisanog teksta i primenjujemo ga na parafraze, umesto da svaku sličnu rečenicu automatski smatramo dobrom.',
- ],sourceKeys:['faithful','dipper']},
+ 'Vektore zamislite kao strelice iz iste početne tačke. Posmatramo ugao između njih. Kada pokazuju u istom smeru, kosinus je jedan. Pod pravim uglom je nula, a pri suprotnim smerovima minus jedan. Dužina strelice sama po sebi ne menja ovu sličnost.',
+ 'Na crtežu su dva didaktička vektora sa po dve komponente, oba dužine jedan, pa je rezultat 0,8. To nisu izmereni embedding vektori srpskih rečenica. U P-SP modelu tekstualni prikaz nastaje prosekom naučenih vektora delova reči, a par tekstova se poredi kosinusnom sličnošću. Viši rezultat podržava procenu bliskosti značenja u tom modelu, uz proveru važnih detalja. Sama negativna ocena ne znači da rečenice tvrde logičke suprotnosti. Za nulti vektor ova mera nije definisana.',
+ ],sourceKeys:['semantic']},
  {title:'Šta je pokazao tekstualni eksperiment',kicker:'TEKST, REZULTAT I OBUHVAT',visual:'textResults',seconds:75,
  takeaway:'Ovo je lokalni test objavljenog SynthID-Text postupka',
  notes:[
@@ -139,7 +138,7 @@ export const slides = [
  {title:'Šta Vidik proverava posle napada',kicker:'POREĐENJE TEKSTA I SLIKE',visual:'compare',seconds:60,
  takeaway:'Negativan nalaz žiga sam ne potvrđuje ljudsko poreklo ni istinitost sadržaja',
  notes:[
- 'Tekstualni napad menja formulacije, pa čuvamo smisao i vernost izvoru. Slikovni napad menja brojčani zapis, pa čuvamo izgled i važne detalje. Oba proveravamo na sadržaju poznatog porekla i odvajamo broj uspeha od kvaliteta izlaza.',
+ 'Tekstualni napad menja formulacije, pa procenjujemo sličnost značenja i proveravamo važne podatke. Slikovni napad menja brojčani zapis, pa čuvamo izgled i važne detalje. Oba proveravamo na sadržaju poznatog porekla i odvajamo broj uspeha od kvaliteta izlaza.',
  'Vidik može da traži izvorni fajl, druge izveštaje i snimke, proveru pošiljaoca i dodatne detektore. Preformulisan AI tekst i dalje je preformulisan AI tekst čak i ako konkretan žig nije otkriven. Verno prenošenje izmišljene vesti takođe ne potvrđuje da se događaj desio. Rezultate lokalnog SynthID-Text eksperimenta ne preslikavamo na trenutnu Googleovu internu proveru.',
  ],sourceKeys:['eth','google','previous']},
  {title:'Kada žig prestane da se prepoznaje',kicker:'ZAVRŠETAK I DISKUSIJA',visual:'close',seconds:30,

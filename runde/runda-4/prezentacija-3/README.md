@@ -14,7 +14,7 @@
 
 Prezentacija nastavlja [SynthID prezentaciju Danila Drobnjaka, PR #11](https://github.com/mijatkrivokapic/ai-content-detection/pull/11). Zadržava njen plavo-beli stil i izvore uz slajdove. G-vrednosti, turnirsko uzorkovanje, žig bez izobličenja, preskakanje ponovljenog konteksta, funkcija ocene žiga, naučeni žig, poruka žiga, neodređen nalaz i metapodatak o poreklu služe kao predznanje.
 
-Obrađuje dva napada: preformulisanje teksta pomoću DIPPER-a i UnMarker za slike. Tekstualni deo pokazuje kako nove reči i konteksti mogu oslabiti obrazac žiga, uz proveru značenja i vernosti izvoru. Slikovni deo pokazuje ciljane promene piksela i filtriranje, uz ograničavanje promene izgleda.
+Obrađuje dva napada: preformulisanje teksta pomoću DIPPER-a i UnMarker za slike. Tekstualni deo pokazuje kako nove reči i konteksti mogu oslabiti obrazac žiga, uz procenu značenja poređenjem vektora. Slikovni deo pokazuje ciljane promene piksela i filtriranje, uz ograničavanje promene izgleda.
 
 ## Deset novih pojmova
 
@@ -23,7 +23,7 @@ Obrađuje dva napada: preformulisanje teksta pomoću DIPPER-a i UnMarker za slik
 | 1 | [[Napad bez upita]] | 3 | Zajedničko ograničenje napada |
 | 2 | [[Parafraziranje]] | 4 | Preformulisanje teksta i uloga DIPPER-a |
 | 3 | [[Semantička sličnost]] | 6 | Bliskost značenja |
-| 4 | [[Vernost izvornom tekstu]] | 7 | Potpora informacija u izvorniku |
+| 4 | [[Kosinusna sličnost]] | 7 | Konkretna mera poređenja tekstualnih vektora |
 | 5 | [[Perceptivno rastojanje]] | 10 | Mera razlike izgleda dve slike |
 | 6 | [[Budžet izmene]] | 11 | Dozvoljeni obim promene sadržaja |
 | 7 | [[Spektralni gubitak]] | 12 | Cilj lokalne pretrage izmene slike |
@@ -33,7 +33,7 @@ Obrađuje dva napada: preformulisanje teksta pomoću DIPPER-a i UnMarker za slik
 
 Nazivi i aliasi provereni su prema 84 pojma sa `main` i 19 novih pojmova prezentacija 1 i 2 runde 4. Parafraziranje obuhvata i kratko objašnjenje parafrazera i konkretnog alata DIPPER, bez zasebne beleške o sistemu. Budžet izmene određuje dozvoljeni obim promene, dok perceptivno rastojanje meri razliku slika. Postojeći napad uklanjanjem imenuje cilj napada. Kolegine beleške nisu kopirane na ovu granu.
 
-Izbor pojmova preuređen je za dva medijuma. Objašnjenje parafrazera spojeno je sa parafraziranjem, a slobodno mesto koristi budžet izmene. Stara verzija ostaje u istoriji Gita. Raniji PR #12 zatvoren je bez spajanja na zahtev prezentera.
+Izbor pojmova preuređen je za dva medijuma. Objašnjenje parafrazera spojeno je sa parafraziranjem, a slobodno mesto koristi budžet izmene. Kosinusna sličnost zamenila je zasebni pojam vernosti izvornom tekstu i objašnjava poređenje vektora u P-SP modelu. Stara verzija ostaje u istoriji Gita. Raniji PR #12 zatvoren je bez spajanja na zahtev prezentera.
 
 ## Tok izlaganja
 

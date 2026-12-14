@@ -20,9 +20,9 @@ Pristupljeno 13. decembra 2026. Obrađuju se dva postupka: preformulisanje tekst
 
 [J. Wieting i dr., Paraphrastic Representations at Scale, EMNLP 2022](https://aclanthology.org/2022.emnlp-demos.38/) opisuje reprezentacije i procenu semantičke sličnosti teksta. Semantička sličnost opisuje bliskost značenja, a automatska ocena može propustiti promenu važnog detalja.
 
-[J. Maynez i dr., On Faithfulness and Factuality in Abstractive Summarization, ACL 2020](https://aclanthology.org/2020.acl-main.173/) izvor je pojma vernosti datom tekstu. Primenjujemo ga na parafrazu: prenete informacije treba da imaju potporu u izvorniku. To je drugačije od nezavisnog potvrđivanja istinitosti događaja. Potpunost i očuvanje svih važnih detalja proveravaju se posebno.
+Kosinusna sličnost u odeljcima 3 i 4 rada Wieting i dr. iz 2022. zasniva se na uglu između tekstualnih vektora. P-SP pravi prikaz teksta prosekom naučenih vektora delova reči i koristi kosinusno poređenje. Semantička sličnost je osobina značenja koju procenjujemo, a kosinusna sličnost konkretna matematička mera poređenja prikaza.
 
-Izraz „vernost izvornom tekstu“ izabran je radi jasnog razlikovanja od postojeće verodostojnosti, koja u bazi znači likelihood. Engleski termini i aliasi nalaze se u beleškama.
+Na slajdu 7 prikazani su didaktički vektori (1; 0) i (0,8; 0,6). Oba imaju dužinu 1, pa njihov kosinus iznosi 0,8. Broj nije predstavljen kao izmerena ocena srpskih rečenica, verovatnoća ili garancija očuvanja podataka. Vrednosti 1, 0 i −1 opisuju odnose usmerenosti vektora. Za nulti vektor mera nije definisana. Negativna ocena sama po sebi ne potvrđuje logičku suprotnost tvrdnji.
 
 ## Slikovni napad
 
