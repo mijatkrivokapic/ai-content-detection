@@ -24,6 +24,10 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 - piksel, kanal boje
 - sadržaj (tekst, slika, audio, video)
 - standardna devijacija
+- matrica, aritmetička sredina i ponderisani prosek
+- optimizacija funkcije gubitka, gradijent
+- lokalna medijana
+- ugao između vektora i trigonometrijski kosinus
 
 ## Konvencije
 - Termin **primerak** (sample, instance) označava jednu jedinicu sadržaja (tekst, slika, audio ili video zapis). Termin „primer“ se ne koristi u tom značenju, jer je rezervisan za odeljak Primer u beleškama.
@@ -74,6 +78,18 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 
 - 2026-12-05 (uredničke ispravke, runda 3): U belešci Agregacija dokaza kontraprimer se zasniva na jednom bacanju, a ne na bloku; razjašnjeno je da su i zbir i maksimum oblici agregacije. Zadržani su opšti jednostavni primeri prezentacije 1 kao navedeni izuzeci. Otvoreno pitanje o delimično generisanom sadržaju ažurirano je jer je postupak lokalizacije sada obrađen.
 - 2026-12-05 (urednici, runda 3): Obe prezentacije sa ispravkama iz PR-ova #8 i #9 objedinjene su na grani `urednici-runda-3` i integrisane u `main`. Usklađeni su primeri detektora fotografija A i B, smer praga u beleškama o greškama i razlika između rekonstrukcije kod AEROBLADE i DIRE; uklonjeni su neprecizni „zero-shot“ aliasi. Dodati su pregled runde i urednički izveštaj.
+
+
+- 2026-12-13, prezentacija 3 runde 4, preuređena verzija: obrađuje jedan tekstualni napad, preformulisanje pomoću DIPPER-a, i jedan slikovni napad, UnMarker. Ukupno deset novih pojmova: [[Napad bez upita]], [[Parafraziranje]], [[Semantička sličnost]], [[Kosinusna sličnost]], [[Perceptivno rastojanje]], [[Budžet izmene]], [[Spektralni gubitak]], [[Optimizabilni filter]], [[Filtriranje uz očuvanje ivica]] i [[Stopa uspeha napada]]. Četiri ranije predložene beleške van novog izbora uklonjene su samo sa ove grane, a ostaju u istoriji Gita.
+- 2026-12-13, prezentacija 3 runde 4: nazivi i aliasi provereni su prema 103 pojma sa main grane i grana prezentacija 1 i 2 runde 4. Parafraziranje imenuje jezičku operaciju, parafrazer sistem koji je izvršava, a postojeći napad uklanjanjem njen mogući napadački cilj. Semantička sličnost opisuje bliskost značenja, dok kosinusna sličnost određuje konkretnu matematičku meru poređenja vektorskih prikaza. Primeri ostaju u Kocki i Vidiku.
+- 2026-12-13, prezentacija 3 runde 4: DIPPER je alat iz rada iz 2023, a konkretno ispitivanje SynthID-Text-a potiče iz ETH-ove objave iz 2024, na lokalnom Llama2-7B modelu. Prikazana je osnovna parafraza bez prethodnog učenja obrasca žiga. Rezultati nisu predstavljeni kao napad na trenutnu internu Googleovu proveru tekstova iz Geminija. Kontekst dopunjen opisom bacanja i referentnim tekstom.
+- 2026-12-13, prezentacija 3 runde 4: za slike su odvojeni prijavljenih 79% uspeha iz repozitorijuma autora UnMarker-a, uz osporavanje Google DeepMind-a, i 100% za UnMarker na 20 slika u tabeli 4 rada MarkNull iz 2026. MarkNull se navodi samo kao izvor dodatnog testa. Brojevi različitih eksperimenata i medijuma nisu direktna rang-lista uspešnosti.
+
+- 2026-12-13, prezentacija 3 runde 4, dorada izbora pojmova: objašnjenje parafrazera i DIPPER-a spojeno je sa [[Parafraziranje|parafraziranjem]], bez zasebne beleške o parafrazeru. Umesto nje uveden je [[Budžet izmene]], ograničenje dozvoljenog odstupanja sadržaja prema izabranoj meri. [[Perceptivno rastojanje]] meri razliku, a budžet određuje njenu dozvoljenu granicu. Izvor je UnMarker, odeljak 5 i jednačine 1, 3 i 5. Prezentacija ostaje na 10 novih pojmova, 18 slajdova i planu 16 minuta i 50 sekundi.
+
+- 2026-12-14, prezentacija 3 runde 4: na zahtev prezentera zasebni pojam vernosti izvornom tekstu zamenjen je pojmom [[Kosinusna sličnost]]. Novi slajd prikazuje dva didaktička vektora i vezu sa P-SP modelom iz rada Wieting i dr. (EMNLP 2022, odeljci 3 i 4). Napomene o proveri važnih podataka ostaju uz [[Parafraziranje|parafraziranje]] i [[Semantička sličnost|semantičku sličnost]], bez tvrdnje da je ETH koristio zaseban sistem za proveru svake tvrdnje. Deset novih pojmova, 18 slajdova i plan 16:50 ostaju usklađeni. Primeri dopunjeni u Kocki i Vidiku.
+
+- 2026-12-15, prezentacija 3 runde 4: na zahtev prezentera uklonjen je završni slajd „Kada žig prestane da se prepoznaje“. Prezentacija sada ima 17 slajdova, deset novih pojmova i plan izlaganja 16 minuta i 20 sekundi. PDF, izvorni sadržaj i vodič usklađeni su sa tim obimom.
 
 ## Otvorena pitanja
 - Pohlepni izbor: beleška [[Uzorkovanje]] ga tumači kao granični slučaj uzorkovanja, a beleška [[Strategija izbora tokena]] kaže da nije uzorkovanje. Treba usvojiti jedno tumačenje.
