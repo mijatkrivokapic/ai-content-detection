@@ -141,11 +141,7 @@ export const slides = [
  'Tekstualni napad menja formulacije, pa procenjujemo sličnost značenja i proveravamo važne podatke. Slikovni napad menja brojčani zapis, pa čuvamo izgled i važne detalje. Oba proveravamo na sadržaju poznatog porekla i odvajamo broj uspeha od kvaliteta izlaza.',
  'Vidik može da traži izvorni fajl, druge izveštaje i snimke, proveru pošiljaoca i dodatne detektore. Preformulisan AI tekst i dalje je preformulisan AI tekst čak i ako konkretan žig nije otkriven. Verno prenošenje izmišljene vesti takođe ne potvrđuje da se događaj desio. Rezultate lokalnog SynthID-Text eksperimenta ne preslikavamo na trenutnu Googleovu internu proveru.',
  ],sourceKeys:['eth','google','previous']},
- {title:'Kada žig prestane da se prepoznaje',kicker:'ZAVRŠETAK I DISKUSIJA',visual:'close',seconds:30,
- notes:[
- 'Preformulisanje bira nove reči i kontekste uz očuvanje značenja. UnMarker traži promene slike uz ograničenje njenog izgleda. Za oba postupka rezultat ima smisla tek uz opis eksperimenta i kriterijuma kvaliteta.',
- 'Pitanje za diskusiju: ako Vidik ne otkrije žig u pristiglom materijalu, koji sledeći dokaz traži pre objave? Time se vraćamo na problem baze: pouzdanu verifikaciju sadržaja u redakciji.',
- ],sourceKeys:['eth','paper','google']},
+
 ];
 
 export const imageResults = [

@@ -1,6 +1,6 @@
 # Runda 4, prezentacija 3: zaobilaženje SynthID žiga u tekstu i slikama
 
-**Prezenter:** Stefan Oluic. **Obim:** 10 novih pojmova, 18 slajdova. **Plan izlaganja:** 16 minuta i 50 sekundi, sa prostorom za prelaze i pitanja do 20 minuta.
+**Prezenter:** Stefan Oluic. **Obim:** 10 novih pojmova, 17 slajdova. **Plan izlaganja:** 16 minuta i 20 sekundi, sa prostorom za prelaze i pitanja do 20 minuta.
 
 ## Materijali
 
@@ -42,8 +42,8 @@ Izbor pojmova preuređen je za dva medijuma. Objašnjenje parafrazera spojeno je
 | Uvod i zajedničko ograničenje | 1–3 | 1 min 45 s |
 | Preformulisanje teksta i njegov rezultat | 4–8 | 5 min 30 s |
 | UnMarker i pet slikovnih pojmova | 9–14 | 5 min 55 s |
-| Uspeh, slikovni rezultati, poređenje i završetak | 15–18 | 3 min 40 s |
-| Ukupno | 18 | 16 min 50 s |
+| Uspeh, slikovni rezultati i poređenje | 15–17 | 3 min 10 s |
+| Ukupno | 17 | 16 min 20 s |
 
 Ne uvodi se treći napad. MarkNull se pominje samo kao izvor kasnijeg eksperimenta u kojem je testiran i UnMarker.
 

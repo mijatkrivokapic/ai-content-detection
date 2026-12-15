@@ -1,6 +1,6 @@
 # Vodič za izlaganje: zaobilaženje žiga u tekstu i slikama
 
-18 slajdova, okvirni plan 16 min 50 s. Ostavljen je prostor do 20 minuta za prelaze i pitanja.
+17 slajdova, okvirni plan 16 min 20 s. Ostavljen je prostor do 20 minuta za prelaze i pitanja.
 
 Ovo je predlog govora. Beleške i izvori nalaze se i u PowerPoint datoteci. Primeri na srpskom i brojke za računanje su ilustracije. Tekstualni eksperiment koristi lokalni model sa SynthID-Text-om, a slikovni rezultati potiču iz posebnih objava o Googleovoj proveri.
 
@@ -139,11 +139,3 @@ Okvirno vreme: 60 s.
 Tekstualni napad menja formulacije, pa procenjujemo sličnost značenja i proveravamo važne podatke. Slikovni napad menja brojčani zapis, pa čuvamo izgled i važne detalje. Oba proveravamo na sadržaju poznatog porekla i odvajamo broj uspeha od kvaliteta izlaza.
 
 Vidik može da traži izvorni fajl, druge izveštaje i snimke, proveru pošiljaoca i dodatne detektore. Preformulisan AI tekst i dalje je preformulisan AI tekst čak i ako konkretan žig nije otkriven. Verno prenošenje izmišljene vesti takođe ne potvrđuje da se događaj desio. Rezultate lokalnog SynthID-Text eksperimenta ne preslikavamo na trenutnu Googleovu internu proveru.
-
-## 18. Kada žig prestane da se prepoznaje
-
-Okvirno vreme: 30 s.
-
-Preformulisanje bira nove reči i kontekste uz očuvanje značenja. UnMarker traži promene slike uz ograničenje njenog izgleda. Za oba postupka rezultat ima smisla tek uz opis eksperimenta i kriterijuma kvaliteta.
-
-Pitanje za diskusiju: ako Vidik ne otkrije žig u pristiglom materijalu, koji sledeći dokaz traži pre objave? Time se vraćamo na problem baze: pouzdanu verifikaciju sadržaja u redakciji.

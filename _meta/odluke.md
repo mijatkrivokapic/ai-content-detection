@@ -89,6 +89,8 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 
 - 2026-12-14, prezentacija 3 runde 4: na zahtev prezentera zasebni pojam vernosti izvornom tekstu zamenjen je pojmom [[Kosinusna sličnost]]. Novi slajd prikazuje dva didaktička vektora i vezu sa P-SP modelom iz rada Wieting i dr. (EMNLP 2022, odeljci 3 i 4). Napomene o proveri važnih podataka ostaju uz [[Parafraziranje|parafraziranje]] i [[Semantička sličnost|semantičku sličnost]], bez tvrdnje da je ETH koristio zaseban sistem za proveru svake tvrdnje. Deset novih pojmova, 18 slajdova i plan 16:50 ostaju usklađeni. Primeri dopunjeni u Kocki i Vidiku.
 
+- 2026-12-15, prezentacija 3 runde 4: na zahtev prezentera uklonjen je završni slajd „Kada žig prestane da se prepoznaje“. Prezentacija sada ima 17 slajdova, deset novih pojmova i plan izlaganja 16 minuta i 20 sekundi. PDF, izvorni sadržaj i vodič usklađeni su sa tim obimom.
+
 ## Otvorena pitanja
 - Pohlepni izbor: beleška [[Uzorkovanje]] ga tumači kao granični slučaj uzorkovanja, a beleška [[Strategija izbora tokena]] kaže da nije uzorkovanje. Treba usvojiti jedno tumačenje.
 - Da li treba dopustiti opšte jednostavne primere i izvan izričito zabeleženih izuzetaka kada Kocka slabo pokazuje pojam?
