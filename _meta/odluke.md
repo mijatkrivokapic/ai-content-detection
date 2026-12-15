@@ -24,6 +24,10 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 - piksel, kanal boje
 - sadržaj (tekst, slika, audio, video)
 - standardna devijacija
+- digitalni potpis
+- kriptografska heš funkcija (heš)
+- metapodaci (fajla)
+- pseudoslučajna vrednost
 
 ## Konvencije
 - Termin **primerak** (sample, instance) označava jednu jedinicu sadržaja (tekst, slika, audio ili video zapis). Termin „primer“ se ne koristi u tom značenju, jer je rezervisan za odeljak Primer u beleškama.
@@ -75,11 +79,18 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 - 2026-12-05 (uredničke ispravke, runda 3): U belešci Agregacija dokaza kontraprimer se zasniva na jednom bacanju, a ne na bloku; razjašnjeno je da su i zbir i maksimum oblici agregacije. Zadržani su opšti jednostavni primeri prezentacije 1 kao navedeni izuzeci. Otvoreno pitanje o delimično generisanom sadržaju ažurirano je jer je postupak lokalizacije sada obrađen.
 - 2026-12-05 (urednici, runda 3): Obe prezentacije sa ispravkama iz PR-ova #8 i #9 objedinjene su na grani `urednici-runda-3` i integrisane u `main`. Usklađeni su primeri detektora fotografija A i B, smer praga u beleškama o greškama i razlika između rekonstrukcije kod AEROBLADE i DIRE; uklonjeni su neprecizni „zero-shot“ aliasi. Dodati su pregled runde i urednički izveštaj.
 
+- 2026-12-13 (runda 4, prezentacija 2): Dodati pojmovi G-vrednost, Turnirsko uzorkovanje, Žig bez izobličenja, Preskakanje ponovljenog konteksta, Funkcija ocene žiga, Naučeni žig, Poruka žiga, Neodređen nalaz i Metapodatak o poreklu, na osnovu sistema SynthID, i pretpostavljeni pojmovi digitalni potpis, kriptografska heš funkcija, metapodaci i pseudoslučajna vrednost. Formulacije izvora proverene su u tekstu: Dathathri i dr. (Nature, 2024) sa dodatkom, Gowal i dr. (arXiv:2510.09263), NIST AI 100-4 i C2PA 2.3. Brojevi u primerima izračunati su tačno (binomna raspodela).
+- 2026-12-13 (runda 4, prezentacija 2): [[Neodređen nalaz]] uvodi treći ishod provere, kao proširenje binarnog detektora najavljeno 2026-11-13; beleške [[Detektor]] i [[Prag odluke]] nisu menjane.
+- 2026-12-13 (runda 4, prezentacija 2): [[Žig bez izobličenja]] i [[Preskakanje ponovljenog konteksta]] definisani su na nivou jednog primerka, kao u SynthID-Text (u izvoru single-sequence non-distortion, K = 1); ostali nivoi navedeni su u napomenama. Preskače se kada se ponovi kontekst, a ne par kontekst i token, što je provereno u radu i u kodu synthid-text.
+- 2026-12-13 (runda 4, prezentacija 2): Kontekst Kocka dopunjen je elementima Turnirski program (podrazumevano bez preskakanja ponovljenog konteksta), Dvostruko pravilo provere, Zaglavlje zapisnika i Naučeni par programa. Kontekst Novinska agencija Vidik dopunjen je javnim četbotom, portalom za proveru porekla, nalogom „meštanin“, službenim telefonima dopisnika i ručnom proverom.
+
 ## Otvorena pitanja
 - Pohlepni izbor: beleška [[Uzorkovanje]] ga tumači kao granični slučaj uzorkovanja, a beleška [[Strategija izbora tokena]] kaže da nije uzorkovanje. Treba usvojiti jedno tumačenje.
 - Da li treba dopustiti opšte jednostavne primere i izvan izričito zabeleženih izuzetaka kada Kocka slabo pokazuje pojam?
 - Formulacija izvora za [[Uslovno generisanje]] (Goodfellow i dr., Deep Learning, pogl. 20) nije proverena.
-- Postupak [[Lokalizacija generisanog sadržaja|lokalizacije generisanog dela]] obrađen je u rundi 3. Zaseban pojam za delimično generisan sadržaj (primerak koji je samo delom dobijen iz generativnog modela, npr. stvarna fotografija u koju je model ubacio predmet) još nije definisan. Uža definicija [[Generisani sadržaj|generisanog sadržaja]] ostaje nepromenjena i takav primerak isključuje.
+- Postupak [[Lokalizacija generisanog sadržaja|lokalizacije generisanog dela]] obrađen je u rundi 3. Zaseban pojam za delimično generisan sadržaj (primerak koji je samo delom dobijen iz generativnog modela, npr. stvarna fotografija u koju je model ubacio predmet) još nije definisan. Uža definicija [[Generisani sadržaj|generisanog sadržaja]] ostaje nepromenjena i takav primerak isključuje. Konkretan slučaj iz runde 4: SynthID označava i stvarnu fotografiju koju je model samo izmenio, pa nalaz „žig otkriven“ znači da je primerak ceo ili delom napravljen ili izmenjen modelom (videti [[Naučeni žig]]).
 - Prezentacija 1 (runda 2) ne koristi primarni kontekst Vidik. Treba potvrditi da je to prihvatljivo ili dopuniti beleške primerom iz Vidika.
 - Beleška [[Falsifikovanje žiga]] ima jednostavan primer sa novčanicom, a ne iz konteksta [[Kocka]], što odstupa od konvencije. Dve mogućnosti: (1) autor zamenjuje primer primerom iz konteksta Kocka (zapisnik sa previše petica posle trojke, napravljen bez znanja ključa (3, 5)), pa se kontekst ne dopunjuje; (2) novčanica ostaje kao izuzetak, uz upis u promene konvencija. Novčanica se ne dodaje u kontekst, jer se pojavljuje samo u jednoj belešci.
 - Izvori beleške [[Trag generatora]] nisu proveravani, a termin [[Neviđeni generator]] nije ustaljen (kaže se u samoj belešci).
+- Srpski prevodi pojmova iz runde 4 nisu ustaljeni: „žig bez izobličenja“ ili „nedistorzioni žig“ (non-distortionary); „preskakanje“ ili „maskiranje ponovljenog konteksta“ (repeated context masking); „neodređen nalaz“ ili „uzdržavanje od odluke“ (inconclusive, abstention). Otvoreno je i da li je nosivost (capacity) zaseban pojam ili deo [[Poruka žiga|poruke žiga]], kako je sada.
+- Izraz „post hoc“ u izvorima ima dva značenja: detekcija bez žiga (Dathathri i dr.) i ugradnja žiga u gotov izlaz (Gowal i dr.). Baza ga ne koristi kao termin; ako se uvede, treba izabrati jedno značenje.
