@@ -1,6 +1,6 @@
 ---
 tip: pojam
-aliases: [perceptual distance, perceptual loss]
+aliases: [perceptual distance]
 izvor: R. Zhang i dr., „The Unreasonable Effectiveness of Deep Features as a Perceptual Metric“, CVPR 2018; https://richzhang.github.io/PerceptualSimilarity/
 ---
 # Perceptivno rastojanje (perceptual distance)

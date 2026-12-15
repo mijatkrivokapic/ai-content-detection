@@ -1,6 +1,6 @@
 ---
 tip: pojam
-aliases: [contrastive model, contrastive learning, kontrastivno učenje, bi-encoder, bi-enkoder, dual encoder]
+aliases: [contrastive model, bi-encoder, bi-enkoder, dual encoder]
 izvor: A. Radford i dr., „Learning Transferable Visual Models From Natural Language Supervision“ (CLIP), ICML 2021; N. Reimers, I. Gurevych, „Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks“, EMNLP 2019
 ---
 # Kontrastivni model (contrastive model)

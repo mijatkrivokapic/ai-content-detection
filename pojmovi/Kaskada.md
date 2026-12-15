@@ -1,6 +1,6 @@
 ---
 tip: pojam
-aliases: [cascade, model cascade, kaskada modela, routing, rutiranje, System 1 + System 2 kaskada]
+aliases: [cascade, model cascade, kaskada modela, System 1 + System 2 kaskada]
 izvor: P. Viola, M. Jones, „Rapid Object Detection using a Boosted Cascade of Simple Features“, CVPR 2001; L. Chen, M. Zaharia, J. Zou, „FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance“, arXiv:2305.05176, 2023; H. Roitman, „The Hitchhiker's Guide to System 1 Models“, arXiv:2610.33775, 2026, poglavlje 13
 ---
 # Kaskada (cascade)

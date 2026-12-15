@@ -1,6 +1,6 @@
 ---
 tip: pojam
-aliases: [encoder-only model, encoder model, BERT, transformer enkoder]
+aliases: [encoder-only model, encoder model, transformer enkoder]
 izvor: J. Devlin, M.-W. Chang, K. Lee, K. Toutanova, „BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding“, NAACL 2019
 ---
 # Enkoderski model (encoder-only model)
