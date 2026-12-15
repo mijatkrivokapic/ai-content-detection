@@ -270,7 +270,7 @@ const result=await finalizePresentation({
  integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),
  layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),
  layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry','--require-native-table-slide','16'],
- explicitTotalSlideCount:18,maxTotalSlideCount:20,
+ explicitTotalSlideCount:slides.length,maxTotalSlideCount:20,
  requiredNativeTableOwnerSlides:[16],requiredNativeChartOwnerSlides:[],
  fontPolicy:{basis:'design',families:[FONT]},verifyArtifactToolImport:true,
  receiptPath:path.join(staging,'validation.json'),
@@ -285,7 +285,7 @@ await fs.writeFile(path.join(finalDir,'runda-4-prezentacija-3.pdf'),new Uint8Arr
 await fs.copyFile(validated,path.join(here,'runda-4-prezentacija-3.pptx'));
 await fs.copyFile(path.join(finalDir,'runda-4-prezentacija-3.pdf'),path.join(here,'runda-4-prezentacija-3.pdf'));
 const total=slides.reduce((sum,d)=>sum+d.seconds,0);
-const guide=['# Vodič za izlaganje: zaobilaženje žiga u tekstu i slikama',`\n18 slajdova, okvirni plan ${Math.floor(total/60)} min ${total%60} s. Ostavljen je prostor do 20 minuta za prelaze i pitanja.`,
+const guide=['# Vodič za izlaganje: zaobilaženje žiga u tekstu i slikama',`\n${slides.length} slajdova, okvirni plan ${Math.floor(total/60)} min ${total%60} s. Ostavljen je prostor do 20 minuta za prelaze i pitanja.`,
  '\nOvo je predlog govora. Beleške i izvori nalaze se i u PowerPoint datoteci. Primeri na srpskom i brojke za računanje su ilustracije. Tekstualni eksperiment koristi lokalni model sa SynthID-Text-om, a slikovni rezultati potiču iz posebnih objava o Googleovoj proveri.'];
 slides.forEach((d,i)=>guide.push(`\n## ${i+1}. ${d.title}\n\nOkvirno vreme: ${d.seconds} s.\n\n${d.notes.join('\n\n')}`));
 await fs.writeFile(path.join(here,'vodic_za_izlaganje.md'),guide.join('\n')+'\n','utf8');

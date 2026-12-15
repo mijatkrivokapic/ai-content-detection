@@ -105,6 +105,7 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 - 2026-12-13 (runda 4, prezentacija 2): [[Neodređen nalaz]] uvodi treći ishod provere, kao proširenje binarnog detektora najavljeno 2026-11-13; beleške [[Detektor]] i [[Prag odluke]] nisu menjane.
 - 2026-12-13 (runda 4, prezentacija 2): [[Žig bez izobličenja]] i [[Preskakanje ponovljenog konteksta]] definisani su na nivou jednog primerka, kao u SynthID-Text (u izvoru single-sequence non-distortion, K = 1); ostali nivoi navedeni su u napomenama. Preskače se kada se ponovi kontekst, a ne par kontekst i token, što je provereno u radu i u kodu synthid-text.
 - 2026-12-13 (runda 4, prezentacija 2): Kontekst Kocka dopunjen je elementima Turnirski program (podrazumevano bez preskakanja ponovljenog konteksta), Dvostruko pravilo provere, Zaglavlje zapisnika i Naučeni par programa. Kontekst Novinska agencija Vidik dopunjen je javnim četbotom, portalom za proveru porekla, nalogom „meštanin“, službenim telefonima dopisnika i ručnom proverom.
+- 2026-12-15, prezentacija 3 runde 4: na zahtev prezentera uklonjen je završni slajd „Kada žig prestane da se prepoznaje“. Prezentacija sada ima 17 slajdova, deset novih pojmova i plan izlaganja 16 minuta i 20 sekundi. PDF, izvorni sadržaj i vodič usklađeni su sa tim obimom.
 
 ## Otvorena pitanja
 - Pohlepni izbor: beleška [[Uzorkovanje]] ga tumači kao granični slučaj uzorkovanja, a beleška [[Strategija izbora tokena]] kaže da nije uzorkovanje. Treba usvojiti jedno tumačenje.
