@@ -33,6 +33,10 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 - optimizacija funkcije gubitka, gradijent
 - lokalna medijana
 - ugao između vektora i trigonometrijski kosinus
+- konvolucija, kernel (filtar) i korak (stride)
+- mel-spektrogram
+- EER (equal error rate)
+- autoenkoder
 
 ## Konvencije
 - Termin **primerak** (sample, instance) označava jednu jedinicu sadržaja (tekst, slika, audio ili video zapis). Termin „primer“ se ne koristi u tom značenju, jer je rezervisan za odeljak Primer u beleškama.
@@ -105,6 +109,8 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 - 2026-12-15, prezentacija 3 runde 4: na zahtev prezentera uklonjen je završni slajd „Kada žig prestane da se prepoznaje“. Prezentacija sada ima 17 slajdova, deset novih pojmova i plan izlaganja 16 minuta i 20 sekundi. PDF, izvorni sadržaj i vodič usklađeni su sa tim obimom.
 - 2026-12-15 (urednici, runda 4): Sve tri prezentacije sa ispravkama iz PR-ova #10, #11 i #13 objedinjene su na grani `urednici-runda-4` i integrisane u `main`. Uklonjeni su aliasi koji nisu sinonimi pojma (BERT, contrastive learning, routing, perceptual loss), rečenica o UnMarker-u premeštena je iz definicije Spektralnog gubitka u napomene, a beleške prezentacije 3 prevedene su u bezličan stil. Dodati su pregled runde i urednički izveštaj.
 - 2026-12-26 (urednici, runda 4): Uveden je dogovor da se za pojam koji već postoji u bazi koristi njegov naziv, a ne opisni sinonim. Primedbe za autore upisane su u `runde/runda-4/urednici.md`; beleške i slajdovi po njima nisu menjani.
+- 2026-12-26 (runda 5, prezentacija 1): Dodati pojmovi [[Pripisivanje modelu]], [[Pripisivanje u otvorenom skupu]], [[Profil tragova]], [[Jezička obeležja]], [[Leksička nadzastupljenost]], [[Ablacija]], [[Šahovski artefakt]], [[Neuronski vokoder]] i [[Dvostruka rekonstrukcija]], i pretpostavljeni pojmovi konvolucija, mel-spektrogram, EER i autoenkoder. „Profil tragova“ je radni naziv. Ishod „nepoznat model“ (pripisivanje u otvorenom skupu) i [[Neodređen nalaz]] (detektor sa dva praga) su različiti ishodi. Ablacija je uža od intervencije: zamena komponente je intervencija, ali nije ablacija. AEDR je konkretna realizacija dvostruke rekonstrukcije, pa nije alias.
+- 2026-12-26 (runda 5, prezentacija 1): Kontekst Novinska agencija Vidik dopunjen je poređenjem sa izlazima četbotova, otvorenim generatorom slike i glasovnim porukama dopisnika, a kontekst Kocka virtuelnim čitačem, ilustracijom kocke i autoenkoderom za fotografije kocke.
 
 ## Otvorena pitanja
 - Pohlepni izbor: beleška [[Uzorkovanje]] ga tumači kao granični slučaj uzorkovanja, a beleška [[Strategija izbora tokena]] kaže da nije uzorkovanje. Treba usvojiti jedno tumačenje.
