@@ -71,4 +71,5 @@ Otvoriti koren repozitorijuma kao Obsidian vault. Linkovi `[[...]]` tada vode od
 | [Runda 1](runde/runda-1/README.md) | Osnove generisanja, reprezentacija i latentni prostor, jezički model | završena |
 | [Runda 2](runde/runda-2/README.md) | Arhitekture generativnih modela, detekcija, žig i napadi | završena |
 | [Runda 3](runde/runda-3/README.md) | Žig, lokalizacija i detekcija slika | završena |
+| [Runda 4](runde/runda-4/README.md) | System 1 modeli, SynthID i zaobilaženje žiga | završena |
 
