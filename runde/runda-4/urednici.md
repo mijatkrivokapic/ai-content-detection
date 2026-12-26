@@ -26,6 +26,7 @@ Prezentacija 3 se nadovezuje na prezentaciju 2: [[G-vrednost|g-vrednosti]], [[Tu
 3. Alias je samo drugo ime za isti pojam. Konkretan primerak, metod treniranja ili širi pojam ne upisuju se kao alias, kao kod „zero-shot“ aliasa u rundi 3.
 4. Kontekst [[Kocka]] dopunjen je elementima Turnirski program, Dvostruko pravilo provere, Zaglavlje zapisnika, Naučeni par programa, Fotografija kocke i Opis bacanja; kontekst [[Novinska agencija Vidik]] dopunjen je modelom nagrade, javnim četbotom, portalom za proveru porekla, nalogom „meštanin“, ručnom proverom i lokalnim ispitivanjem otpornosti.
 5. Pretpostavljeni pojmovi u `_meta/odluke.md` dopunjeni su stavkama sve tri prezentacije (sigmoida; digitalni potpis, heš, metapodaci, pseudoslučajna vrednost; matrica i ponderisani prosek, gradijent, lokalna medijana, kosinus). Konflikti pri spajanju rešeni su zadržavanjem svih stavki.
+6. Kada pojam već postoji u bazi, slajdovi i beleške koriste njegov naziv, a ne opisni sinonim: [[Napad uklanjanjem|napad uklanjanjem]], [[Falsifikovanje žiga|falsifikovanje žiga]], [[Robusnost detekcije|robusnost detekcije]], [[Frekvencijski domen|frekvencijski domen]].
 
 ## Izmene posle runde
 
@@ -34,3 +35,22 @@ Prezentacija 3 se nadovezuje na prezentaciju 2: [[G-vrednost|g-vrednosti]], [[Tu
 - Rečenica o upotrebi u UnMarker-u premeštena je iz definicije [[Spektralni gubitak|spektralnog gubitka]] u napomene.
 - Beleške [[Stopa uspeha napada]], [[Parafraziranje]] i [[Semantička sličnost]] prevedene su iz prvog lica množine u bezličan stil; Stopa uspeha napada linkuje [[Neodređen nalaz]].
 - Dodat `README.md` runde 4 i ovaj pregled.
+
+## Primedbe za autore (ne menjano)
+
+- Prezentacija 1: slajd 2 sve detektore iz baze naziva System 1 modelima; predlog je „svaki detektor iz baze koji ocenu daje jednim prolazom kroz mrežu“, jer detekcija sa žigom, DIRE i AEROBLADE to nisu.
+- Prezentacija 1: slajd 2 kaže „u jednom prolazu“, a definicija [[System 1 model|System 1 modela]] „jedan ili nekoliko prolaza“; predlog za obe je „fiksan broj prolaza koji ne zavisi od dužine izlaza“.
+- Prezentacija 1: slajd 10 kontrastivni model opisuje kao model sa dva enkodera; treba ga uskladiti sa beleškom [[Kontrastivni model]], koja dopušta i jedan enkoder primenjen na oba člana para.
+- Prezentacija 1: jednostavni primeri [[Enkoderski model|enkoderskog modela]] (sudija) i [[Destilacija znanja|destilacije znanja]] (iskusan igrač i početnik) koriste elemente kojih nema u kontekstu [[Kocka]]; predlog je dodati elemente Sudija i Sudija početnik.
+- Prezentacija 2: slajd 14 treba da kaže da nalaz „žig otkriven“ obuhvata i stvarnu fotografiju koju je model samo izmenio, a takav primerak nije [[Generisani sadržaj|generisani sadržaj]] u smislu baze.
+- Prezentacija 2: na slajdu 11 „lažirati“ i „izbegavanje provere“ treba zameniti pojmovima falsifikovanje žiga i napad uklanjanjem.
+- Prezentacija 2: uz definiciju na slajdu 12 treba navesti da [[Neodređen nalaz]] proširuje binarni [[Detektor|detektor]] trećim ishodom.
+- Prezentacija 3: pojam napad uklanjanjem se ne pojavljuje na slajdovima; predlog je da ga uvedu slajdovi 1 i 2, a da „lokalno ispitivanje otpornosti“ u kontekstu Vidik postane ispitivanje robusnosti detekcije.
+- Prezentacija 3: na slajdu 12 „frekvencijski prikaz“ treba zameniti pojmom frekvencijski domen.
+- Prezentacija 3: govorne beleške slajda 15 treba da navedu vezu sa pojmom [[Stopa otkrivanja|stopa otkrivanja]] (ako su svi primerci pre napada pozitivni, stopa uspeha napada je 1 − stopa otkrivanja posle napada).
+- Prezentacija 3: sudija se u kontekstu Kocka koristi, a nije element; iz konteksta treba ukloniti napomene o prezentaciji i stavku Ilustrativni vektori opisa bacanja.
+- Prezentacija 3: pojedinačne ograde u govornim beleškama („Ne tvrdimo da…“, „Brojevi na slajdu su izmišljeni…“) može da zameni jedna napomena na slajdu 2 da su primeri ilustrativni.
+
+## Otvorena pitanja
+
+Vode se u `_meta/odluke.md`.

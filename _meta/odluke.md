@@ -53,6 +53,7 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 - Svaki pojam ima svoju belešku u `pojmovi/`, a naziv fajla je srpski termin u nominativu jednine. Više pojmova u jednom fajlu se ne drži.
 - Materijali prezentacija čuvaju se u `runde/runda-N/prezentacija-K/`, urednički pregled u `runde/runda-N/urednici.md`, a pregled runde u `runde/runda-N/README.md`. Raspored je opisan u `README.md`.
 - [[Generisani sadržaj]] je definisan uže: ceo primerak dobijen uzorkovanjem iz generativnog modela. Primerak koji je samo delom dobijen iz generativnog modela ne obuhvata se ovim pojmom; videti otvoreno pitanje. Koristi se termin „generisani“, a ne „sintetički“, radi doslednosti sa terminima generativni model i uslovno generisanje; „sintetički sadržaj“ je alias.
+- Kada pojam već postoji u bazi, beleške i slajdovi koriste njegov naziv, a ne opisni sinonim: [[Napad uklanjanjem|napad uklanjanjem]] (ne „zaobilaženje“), [[Falsifikovanje žiga|falsifikovanje žiga]] (ne „lažiranje“), [[Robusnost detekcije|robusnost detekcije]] (ne „otpornost“), [[Frekvencijski domen|frekvencijski domen]] (ne „frekvencijski prikaz“).
 
 ## Promene konvencija
 - 2026-10-31: Strategija uzorkovanja se više ne obrađuje u okviru pojma Uzorkovanje, već kao poseban pojam. Razlog: šira definicija uzorkovanja bila bi cirkularna (preko Generativnog modela) i ne bi pokrila uzorkovanje trening skupa iz raspodele podataka.
@@ -103,6 +104,7 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 
 - 2026-12-15, prezentacija 3 runde 4: na zahtev prezentera uklonjen je završni slajd „Kada žig prestane da se prepoznaje“. Prezentacija sada ima 17 slajdova, deset novih pojmova i plan izlaganja 16 minuta i 20 sekundi. PDF, izvorni sadržaj i vodič usklađeni su sa tim obimom.
 - 2026-12-15 (urednici, runda 4): Sve tri prezentacije sa ispravkama iz PR-ova #10, #11 i #13 objedinjene su na grani `urednici-runda-4` i integrisane u `main`. Uklonjeni su aliasi koji nisu sinonimi pojma (BERT, contrastive learning, routing, perceptual loss), rečenica o UnMarker-u premeštena je iz definicije Spektralnog gubitka u napomene, a beleške prezentacije 3 prevedene su u bezličan stil. Dodati su pregled runde i urednički izveštaj.
+- 2026-12-26 (urednici, runda 4): Uveden je dogovor da se za pojam koji već postoji u bazi koristi njegov naziv, a ne opisni sinonim. Primedbe za autore upisane su u `runde/runda-4/urednici.md`; beleške i slajdovi po njima nisu menjani.
 
 ## Otvorena pitanja
 - Pohlepni izbor: beleška [[Uzorkovanje]] ga tumači kao granični slučaj uzorkovanja, a beleška [[Strategija izbora tokena]] kaže da nije uzorkovanje. Treba usvojiti jedno tumačenje.
@@ -114,3 +116,5 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 - Izvori beleške [[Trag generatora]] nisu proveravani, a termin [[Neviđeni generator]] nije ustaljen (kaže se u samoj belešci).
 - Srpski prevodi pojmova iz runde 4 nisu ustaljeni: „žig bez izobličenja“ ili „nedistorzioni žig“ (non-distortionary); „preskakanje“ ili „maskiranje ponovljenog konteksta“ (repeated context masking); „neodređen nalaz“ ili „uzdržavanje od odluke“ (inconclusive, abstention). Otvoreno je i da li je nosivost (capacity) zaseban pojam ili deo [[Poruka žiga|poruke žiga]], kako je sada.
 - Izraz „post hoc“ u izvorima ima dva značenja: detekcija bez žiga (Dathathri i dr.) i ugradnja žiga u gotov izlaz (Gowal i dr.). Baza ga ne koristi kao termin; ako se uvede, treba izabrati jedno značenje.
+- Definicija [[System 1 model|System 1 modela]] kaže „jedan ili nekoliko prolaza“, a beleška [[Jednoprolazno zaključivanje]] i slajd 2 prezentacije 1 vezuju brzinu za jedan prolaz. Predlog: „kroz fiksan broj prolaza kroz mrežu, koji ne zavisi od dužine izlaza“.
+- Sudija se koristi u jednostavnim primerima više beleški runde 4 ([[Enkoderski model]], [[Metapodatak o poreklu]], [[Napad bez upita]], [[Budžet izmene]], [[Stopa uspeha napada]]), a [[Destilacija znanja]] koristi iskusnog igrača i početnika. Nijedan od njih nije element konteksta [[Kocka]]. Predlog: dodati elemente Sudija i Sudija početnik i iz konteksta ukloniti napomene o prezentaciji i stavku Ilustrativni vektori opisa bacanja (videti `runde/runda-4/urednici.md`).
