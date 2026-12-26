@@ -26,3 +26,6 @@ Bacanje kocke za igru. Služi za jednostavne primere koji pokazuju suštinu pojm
 - **Dvostruko pravilo provere**: kocka se proglašava nameštenom ako u 10 bacanja padne bar 5 šestica, a poštenom ako padnu najviše 2; za 3 ili 4 šestice nalaz je neodređen.
 - **Zaglavlje zapisnika**: zapis iznad zapisnika o tome kojom kockom, kada i pred kojim sudijom je bacano; sudija ga digitalno potpisuje zajedno sa hešom zapisnika.
 - **Naučeni par programa**: program za ugradnju, koji u gotov zapisnik od 100 bacanja ugrađuje žig izmenom nekoliko brojeva, i program za proveru, koji u zapisniku prepoznaje žig. Oba su neuronske mreže trenirane zajedno, uz oštećivanje zapisnika između njih (brisanje deset nasumičnih bacanja ili zamena pet brojeva).
+- **Virtuelni čitač**: program koji izgovara rečenicu o ishodu bacanja, npr. „Pala je šestica“. Služi za primere sinteze govora.
+- **Ilustracija kocke**: digitalna slika crvene kocke na ravnoj pozadini; služi za primere artefakata pri povećavanju slike.
+- **Autoenkoder za fotografije kocke**: model koji fotografiju crvene kocke sažme i vrati; služi za primer dvostruke rekonstrukcije.
