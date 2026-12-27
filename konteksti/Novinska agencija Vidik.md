@@ -13,6 +13,8 @@ Vidik je izmišljena novinska agencija koja prikuplja fotografije, video snimke,
 - **Dopisnici**: saradnici na terenu koji šalju materijal.
 - **Građani očevici**: spoljni pošiljaoci materijala, identifikovani samo nalogom.
 - **Nalog „očevidac“**: lažni nalog na prijemnom portalu, sa generisanom profilnom fotografijom; šalje redakciji snimak navodnog incidenta i opis događaja generisan jezičkim modelom, kao i fotografiju navodne poplave u centru Kraljeva generisanu iz prompta.
+- **Nalog „očevidac“, drugi pokušaj**: istu generisanu fotografiju poplave prikazuje na monitoru i fotografiše telefonom koji potpisuje po standardu C2PA, pa nova fotografija ima ispravan potpis. Ponovno snimanje je oslabilo tragove generatora, pa joj detektor fotografija A daje ocenu ispod praga. Redakcija nema ranije poznat broj telefona za ovaj nalog.
+- **Lažni poziv „dopisnika“**: poziv redakciji glasom kloniranim iz ranijih priloga dopisnika, sa zahtevom da se vest odmah objavi.
 - **Nalog „meštanin“**: nalog na prijemnom portalu koji šalje izveštaj o nevremenu u Čačku, od 200 tokena, i fotografiju drveća palog na automobile. Oba je napravio javnim četbotom. Izveštaj je poslao bez izmena, a fotografiju je snimio ekranom i smanjio, pa je metapodatak o poreklu izgubljen.
 
 ### Modeli kojima se služi nalog „očevidac“
@@ -26,6 +28,7 @@ Vidik je izmišljena novinska agencija koja prikuplja fotografije, video snimke,
 
 ### Sistemi
 - **Službeni telefoni dopisnika**: fotoaparat telefona svaku fotografiju digitalno potpisuje metapodatkom o poreklu po standardu C2PA, sa podacima o uređaju i vremenu snimanja.
+- **Program za proveru potpisa**: u metapodatku o poreklu proverava potpis, lanac poverenja i opoziv sertifikata; ima ugrađenu listu poverenja C2PA. Sertifikat službenog telefona potpisuje proizvođač telefona, a sertifikat proizvođača izdavalac sa liste.
 - **Prijemni portal**: aplikacija preko koje dopisnici i građani šalju materijal redakciji; pošiljalac ima nalog sa imenom i profilnom fotografijom.
 - **Filter neželjene pošte**: klasifikator koji ocenjuje da li je poruka pristigla u redakciju neželjena.
 - **Detektor za tekst**: tekstu pristiglom preko prijemnog portala dodeljuje perpleksnost iz ugla jezičkog modela. Tekst sa perpleksnošću ispod izabranog praga označava kao generisan.
@@ -39,8 +42,11 @@ Vidik je izmišljena novinska agencija koja prikuplja fotografije, video snimke,
 - **Referentna fotografija za ispitivanje žiga**: fotografija drveća palog na automobile koju je napravio javni četbot, kao u prezentaciji 2 runde 4. Portal proizvođača pre obrade potvrđuje žig. Redakcija čuva početnu kopiju i poredi je sa radnim kopijama iz ispitivanja otpornosti.
 - **Lokalno ispitivanje otpornosti**: redakcija u kontrolisanom ogledu preformuliše tekstove ili obrađuje radne kopije referentnih fotografija, bez ključa ili internih težina provere. Tokom obrade ne poziva portal. Pre obrade zadaje dozvoljeni obim izmene prema izabranoj meri, a po završetku meri rezultate i vizuelni kvalitet. Brojevi ovih primera su ilustrativni, a objavljeni rezultati UnMarker-a navode se odvojeno.
 - **Izveštaji dopisnika**: tekstovi koje dopisnici pišu sa terena, najčešće o saobraćajnim nesrećama na putevima i nevremenu; imaju prepoznatljiv rečnik (npr. „u krivini“).
+- **Evidencija saradnika**: brojevi telefona dopisnika, uneti pri početku saradnje; služi za proveru drugim kanalom.
+- **Snimak direktora fabrike**: stvaran snimak na kome direktor naređuje ispuštanje otpada u reku; direktor tvrdi da je generisan.
 - **Arhiva primljenih fotografija**: oko 40 000 fotografija koje su građani poslali preko prijemnog portala; pretežno noćni i mutni snimci telefonom sa mesta saobraćajnih nesreća i nevremena.
 
 ### Procesi
 - **Prijem i provera materijala**: materijal pristigao preko prijemnog portala proverava se pre objave.
 - **Ručna provera**: materijal za koji provera ne daje odluku redakcija proverava sama: od pošiljaoca traži izvorni fajl i poredi materijal sa drugim izvorima.
+- **Obim provere prema šteti**: program uvek pokreće detektor i, ako potpis postoji, proverava potpis, lanac poverenja i opoziv; za materijal srednje moguće štete traže se i drugi, nezavisni izvori, a za veliku, na primer optužbu, i provera drugim kanalom, uz odluku urednika. Materijal bez potpisa se ne odbija samo zbog toga.
