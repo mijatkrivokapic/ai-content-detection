@@ -29,6 +29,8 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 - kriptografska heš funkcija (heš)
 - metapodaci (fajla)
 - pseudoslučajna vrednost
+- javni i privatni ključ
+- digitalni sertifikat i izdavalac sertifikata
 - matrica, aritmetička sredina i ponderisani prosek
 - optimizacija funkcije gubitka, gradijent
 - lokalna medijana
@@ -104,6 +106,12 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 
 - 2026-12-15, prezentacija 3 runde 4: na zahtev prezentera uklonjen je završni slajd „Kada žig prestane da se prepoznaje“. Prezentacija sada ima 17 slajdova, deset novih pojmova i plan izlaganja 16 minuta i 20 sekundi. PDF, izvorni sadržaj i vodič usklađeni su sa tim obimom.
 - 2026-12-15 (urednici, runda 4): Sve tri prezentacije sa ispravkama iz PR-ova #10, #11 i #13 objedinjene su na grani `urednici-runda-4` i integrisane u `main`. Uklonjeni su aliasi koji nisu sinonimi pojma (BERT, contrastive learning, routing, perceptual loss), rečenica o UnMarker-u premeštena je iz definicije Spektralnog gubitka u napomene, a beleške prezentacije 3 prevedene su u bezličan stil. Dodati su pregled runde i urednički izveštaj.
+- 2026-12-22 (runda 5, prezentacija 2): Dodati pojmovi Sidro poverenja, Lanac poverenja, Opoziv sertifikata, Analogna rupa, Kloniranje glasa, Dividenda lažova, Provera drugim kanalom, Lateralno čitanje, Nulto poverenje i Potvrda da je korisnik čovek, i pretpostavljeni pojmovi javni i privatni ključ, i digitalni sertifikat i izdavalac sertifikata. Prezentacija nastavlja napomenu iz beleške [[Metapodatak o poreklu]] da potpis dokazuje samo ko tvrdi da je zapis tačan.
+- 2026-12-22 (runda 5, prezentacija 2): Koristi se termin sidro poverenja, a ne „koren poverenja“, jer lista C2PA kao sidra navodi i podređene izdavaoce. Lanac poverenja je ograničen na lanac sertifikata. [[Nulto poverenje]] je iz mrežne bezbednosti prošireno na proveru sadržaja. [[Provera drugim kanalom]] je uža od NIST-ovog pojma „out of band“ (poseban kanal): traži i da je kanal bio poznat od ranije. „Kanal“ je tu kanal komunikacije, a ne kanal boje iz liste pretpostavljenih pojmova.
+- 2026-12-22 (runda 5, prezentacija 2): Konteksti su dopunjeni: Kocka elementima Savez sudija, Sudija S, Snimak bacanja, Skoro poštena kocka i Javljanje ishoda telefonom; Vidik drugim pokušajem naloga „očevidac“, lažnim pozivom, programom za proveru potpisa, evidencijom saradnika, snimkom direktora i obimom provere prema šteti. Element Sudija S delom odgovara na otvoreno pitanje iz runde 4 o sudiji u kontekstu Kocka; Sudija početnik nije dodat.
+- 2026-12-25 (runda 5, prezentacija 2): U drugom pokušaju naloga „očevidac“ detektor fotografija A ne označava fotografiju, jer ponovno snimanje slabi tragove generatora (Li i dr., ICCV 2025). Ocena 0,93 iz ranijih beležaka odnosi se na prvu, neposredno poslatu fotografiju poplave.
+- 2026-12-26 (runda 5, prezentacija 2): Nazivi pojmova provereni su prema upotrebi kod nas. „Nulto poverenje“, „lanac poverenja“, „opoziv sertifikata“, „kloniranje glasa“ i „dividenda lažova“ se koriste, pa su zadržani. Za „personhood credential“ koristi se [[Potvrda da je korisnik čovek]], jer „ljudskost“ na srpskom znači čovečnost.
+- 2026-12-26 (runda 5, prezentacija 2): Slajdovi odvajaju „Danas“ (stanje krajem 2026) od „U budućnosti“ (pretpostavke prezentera). Pretpostavke nisu unete u beleške, nego ostaju u materijalima prezentacije.
 - 2026-12-26 (urednici, runda 4): Uveden je dogovor da se za pojam koji već postoji u bazi koristi njegov naziv, a ne opisni sinonim. Primedbe za autore upisane su u `runde/runda-4/urednici.md`; beleške i slajdovi po njima nisu menjani.
 
 ## Otvorena pitanja
@@ -118,3 +126,4 @@ Pojmovi koje publika zna bez definisanja. Ne otvaraju se ponovo osim na zahtev s
 - Izraz „post hoc“ u izvorima ima dva značenja: detekcija bez žiga (Dathathri i dr.) i ugradnja žiga u gotov izlaz (Gowal i dr.). Baza ga ne koristi kao termin; ako se uvede, treba izabrati jedno značenje.
 - Definicija [[System 1 model|System 1 modela]] kaže „jedan ili nekoliko prolaza“, a beleška [[Jednoprolazno zaključivanje]] i slajd 2 prezentacije 1 vezuju brzinu za jedan prolaz. Predlog: „kroz fiksan broj prolaza kroz mrežu, koji ne zavisi od dužine izlaza“.
 - Sudija se koristi u jednostavnim primerima više beleški runde 4 ([[Enkoderski model]], [[Metapodatak o poreklu]], [[Napad bez upita]], [[Budžet izmene]], [[Stopa uspeha napada]]), a [[Destilacija znanja]] koristi iskusnog igrača i početnika. Nijedan od njih nije element konteksta [[Kocka]]. Predlog: dodati elemente Sudija i Sudija početnik i iz konteksta ukloniti napomene o prezentaciji i stavku Ilustrativni vektori opisa bacanja (videti `runde/runda-4/urednici.md`).
+- Srpski nazivi „analogna rupa“ (analog hole), „sidro poverenja“ (trust anchor) i „lateralno čitanje“ (lateral reading) iz runde 5 nisu ustaljeni; predlozi su dobrodošli.
