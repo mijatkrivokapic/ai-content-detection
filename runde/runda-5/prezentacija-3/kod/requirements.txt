@@ -1,0 +1,15 @@
+# Verzije kojima je dobijen rezultati.json (Python 3.13).
+# Posle ovoga jos jedna komanda, da se ne bi preuzimao PyTorch (oko 2 GB):
+#   pip install --no-deps invisible-watermark==0.2.0
+# Za proba_video.py potreban je i program FFmpeg u putanji (PATH).
+numpy==2.5.5
+scipy==1.18.1
+pillow==13.0.0
+scikit-image==0.26.0
+opencv-python-headless==5.1.0.95
+pdqhash==0.2.11
+c2pa-python==0.39.2
+cryptography==51.0.1
+trimesh==5.2.6
+onnxruntime==1.32.0
+PyWavelets==1.10.0
