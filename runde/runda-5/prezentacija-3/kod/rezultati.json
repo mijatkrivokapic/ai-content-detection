@@ -1,0 +1,294 @@
+{
+ "datum": "2026-12-24",
+ "python": "3.13.18",
+ "paketi": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pillow": "13.0.0",
+  "scikit-image": "0.26.0",
+  "opencv-python-headless": "5.1.0.95",
+  "pdqhash": "0.2.11",
+  "c2pa-python": "0.39.2",
+  "cryptography": "51.0.1",
+  "trimesh": "5.2.6",
+  "onnxruntime": "1.32.0",
+  "invisible-watermark": "0.2.0"
+ },
+ "1 perceptivni hes": {
+  "broj_fotografija": 14,
+  "prag": 31,
+  "izmene": [
+   {
+    "izmena": "JPEG kvalitet 50",
+    "medijana": 2.0,
+    "najveca": 4,
+    "prepoznato": 14
+   },
+   {
+    "izmena": "smanjeno na 50%",
+    "medijana": 12.0,
+    "najveca": 58,
+    "prepoznato": 13
+   },
+   {
+    "izmena": "smanjeno na 50% + JPEG 50",
+    "medijana": 11.0,
+    "najveca": 60,
+    "prepoznato": 13
+   },
+   {
+    "izmena": "svetlije za 20%",
+    "medijana": 5.0,
+    "najveca": 14,
+    "prepoznato": 14
+   },
+   {
+    "izmena": "snimak ekrana sa trakama",
+    "medijana": 67.0,
+    "najveca": 108,
+    "prepoznato": 0
+   },
+   {
+    "izmena": "iseceno 5%",
+    "medijana": 52.0,
+    "najveca": 110,
+    "prepoznato": 0
+   },
+   {
+    "izmena": "iseceno 20%",
+    "medijana": 122.0,
+    "najveca": 136,
+    "prepoznato": 0
+   },
+   {
+    "izmena": "ogledalo",
+    "medijana": 128.0,
+    "najveca": 132,
+    "prepoznato": 0
+   }
+  ],
+  "razlicite_fotografije": {
+   "parova": 91,
+   "najmanja": 106,
+   "medijana": 128
+  },
+  "sha256_ostao_isti": 0,
+  "ms_po_fotografiji": 6.3
+ },
+ "2 zig u slici": {
+  "broj_fotografija": 15,
+  "bitova": 32,
+  "prag_z": 4.0,
+  "potrebno_bitova": 28,
+  "p_lazno": 9.650597348809242e-06,
+  "dwtDct": {
+   "psnr_medijana": 40.3,
+   "lazno_na_slikama_bez_ziga": 0,
+   "napadi": [
+    {
+     "napad": "bez napada",
+     "tacnost_bita": 0.967,
+     "prepoznato": 14
+    },
+    {
+     "napad": "JPEG 75, boja 4:4:4",
+     "tacnost_bita": 0.692,
+     "prepoznato": 5
+    },
+    {
+     "napad": "JPEG 90, boja 4:2:0",
+     "tacnost_bita": 0.554,
+     "prepoznato": 0
+    },
+    {
+     "napad": "JPEG 75, boja 4:2:0",
+     "tacnost_bita": 0.529,
+     "prepoznato": 0
+    },
+    {
+     "napad": "zamucenje (sigma 1)",
+     "tacnost_bita": 0.627,
+     "prepoznato": 3
+    },
+    {
+     "napad": "sum (sigma 5)",
+     "tacnost_bita": 0.931,
+     "prepoznato": 13
+    },
+    {
+     "napad": "smanjeno na 50%",
+     "tacnost_bita": 0.502,
+     "prepoznato": 0
+    },
+    {
+     "napad": "isecen jedan red i jedna kolona",
+     "tacnost_bita": 0.504,
+     "prepoznato": 0
+    },
+    {
+     "napad": "iseceno 10%",
+     "tacnost_bita": 0.527,
+     "prepoznato": 0
+    },
+    {
+     "napad": "okrenuto za 2 stepena",
+     "tacnost_bita": 0.548,
+     "prepoznato": 0
+    },
+    {
+     "napad": "smanjeno na 50% + JPEG 75",
+     "tacnost_bita": 0.517,
+     "prepoznato": 0
+    }
+   ]
+  },
+  "rivaGan": {
+   "psnr_medijana": 40.5,
+   "lazno_na_slikama_bez_ziga": 0,
+   "napadi": [
+    {
+     "napad": "bez napada",
+     "tacnost_bita": 0.983,
+     "prepoznato": 15
+    },
+    {
+     "napad": "JPEG 75, boja 4:4:4",
+     "tacnost_bita": 0.988,
+     "prepoznato": 15
+    },
+    {
+     "napad": "JPEG 90, boja 4:2:0",
+     "tacnost_bita": 0.981,
+     "prepoznato": 14
+    },
+    {
+     "napad": "JPEG 75, boja 4:2:0",
+     "tacnost_bita": 0.971,
+     "prepoznato": 14
+    },
+    {
+     "napad": "zamucenje (sigma 1)",
+     "tacnost_bita": 0.979,
+     "prepoznato": 14
+    },
+    {
+     "napad": "sum (sigma 5)",
+     "tacnost_bita": 0.981,
+     "prepoznato": 14
+    },
+    {
+     "napad": "smanjeno na 50%",
+     "tacnost_bita": 0.7,
+     "prepoznato": 2
+    },
+    {
+     "napad": "isecen jedan red i jedna kolona",
+     "tacnost_bita": 0.983,
+     "prepoznato": 15
+    },
+    {
+     "napad": "iseceno 10%",
+     "tacnost_bita": 0.979,
+     "prepoznato": 13
+    },
+    {
+     "napad": "okrenuto za 2 stepena",
+     "tacnost_bita": 0.977,
+     "prepoznato": 13
+    },
+    {
+     "napad": "smanjeno na 50% + JPEG 75",
+     "tacnost_bita": 0.602,
+     "prepoznato": 0
+    }
+   ]
+  }
+ },
+ "3 poreklo i lista poverenja": {
+  "c2pa_python": "0.39.2",
+  "c2pa_rs": "0.92.9",
+  "sertifikata_na_zvanicnoj_listi": 38,
+  "slucajevi": [
+   {
+    "slucaj": "potpisano, bez liste poverenja",
+    "stanje": "Valid",
+    "kodovi": [
+     "signingCredential.untrusted"
+    ]
+   },
+   {
+    "slucaj": "potpisano, zvanicna lista C2PA",
+    "stanje": "Valid",
+    "kodovi": [
+     "signingCredential.untrusted"
+    ]
+   },
+   {
+    "slucaj": "potpisano, probni CA dodat na listu",
+    "stanje": "Trusted",
+    "kodovi": []
+   },
+   {
+    "slucaj": "izmenjen jedan bajt slike",
+    "stanje": "Invalid",
+    "kodovi": [
+     "assertion.dataHash.mismatch"
+    ]
+   },
+   {
+    "slucaj": "ponovo sacuvano kao JPEG",
+    "stanje": "nema zapisa",
+    "kodovi": [
+     "_C2paManifestNotFound: ManifestNotFound: no JUMBF data found"
+    ]
+   }
+  ],
+  "bajtova_bez_zapisa": 104711,
+  "bajtova_sa_zapisom": 215297,
+  "ms_po_proveri": 1.6
+ },
+ "4 mreza poligona": {
+  "rucna mreza": {
+   "temena": 1920,
+   "trouglova": 3744,
+   "temena_sa_6_suseda": 1.0,
+   "suseda_raspon": [
+    6,
+    6
+   ],
+   "histogram_suseda": {
+    "6": 1.0
+   },
+   "povrsina_rasipanje": 0.25,
+   "trouglova_sa_uglom_ispod_20": 0.0
+  },
+  "marching cubes": {
+   "temena": 3800,
+   "trouglova": 7596,
+   "temena_sa_6_suseda": 0.553,
+   "suseda_raspon": [
+    4,
+    9
+   ],
+   "histogram_suseda": {
+    "4": 0.039,
+    "5": 0.2,
+    "6": 0.553,
+    "7": 0.146,
+    "8": 0.056,
+    "9": 0.006
+   },
+   "povrsina_rasipanje": 0.55,
+   "trouglova_sa_uglom_ispod_20": 0.215
+  }
+ },
+ "5 rezovi u videu": {
+  "kadrova": 150,
+  "ocena_promena_boje_auta_2s": 0.000525,
+  "ocena_rez_4s": 0.413452,
+  "najveca_ocena_ostalih_kadrova": 0.001341,
+  "prag": 0.3,
+  "rezova_iznad_praga": 1,
+  "sekundi_obrade": 0.09
+ }
+}
