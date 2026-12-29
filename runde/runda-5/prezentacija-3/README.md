@@ -114,5 +114,5 @@ Opcija `--bez-ziga` preskače probu 2. Vremena u milisekundama i broj sertifikat
 
 - `pojmovi/`: deset novih beleški iz tabele.
 - `konteksti/Kocka.md`: Vreća sa kockama, Spisak ovlašćenih sudija, Fakultetski program i Zapečaćena koverta.
-- `konteksti/Novinska agencija Vidik.md`: nalog „svedok“, inženjer za proveru, SynthID Detector, komplet alata za proveru, kontrolni skup fotografija, zapis o proveri, mesečno merenje i označavanje pre objave.
-- `_meta/odluke.md`: šest pretpostavljenih pojmova, jedanaest odluka i dva otvorena pitanja.
+- `konteksti/Novinska agencija Vidik.md`: nalog „svedok“, inženjer za proveru, komplet alata za proveru, kontrolni skup fotografija, zapis o proveri, mesečno merenje i označavanje pre objave.
+- `_meta/odluke.md`: šest pretpostavljenih pojmova, dvanaest odluka i dva otvorena pitanja.

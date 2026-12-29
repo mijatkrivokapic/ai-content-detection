@@ -21,7 +21,6 @@ Agencija Vidik je za probu fotografiju potpisala sertifikatom koji je sama napra
 
 ## Napomene
 - Svaki sertifikat sa liste je jedno sidro poverenja (trust anchor), a niz sertifikata od potpisnika do njega je lanac poverenja (certification path). Lista poverenja je ceo spisak, koji neko sastavlja i menja.
-- Sertifikat može da se opozove. Nikon je 2025. opozvao sve C2PA sertifikate izdate za fotoaparat Z6III, jer je greška dozvoljavala da fotoaparat potpiše i sliku koju nije snimio. Standard proveru opoziva ne zahteva, pa je alati često ne rade sami: biblioteka c2pa-rs, na kojoj radi c2patool, podrazumevano ne pita izdavaoca preko mreže (podešavanje `ocsp_fetch` je isključeno), a Adobe Inspect je potpis sa opozvanim Nikonovim sertifikatom prikazao kao ispravan (Golaszewski i dr., arXiv:2604.24890, 2026). Zato tu proveru treba uključiti.
+- Sertifikat može da se opozove. Nikon je 2025. opozvao sve C2PA sertifikate izdate za fotoaparat Z6III, jer je greška dozvoljavala da fotoaparat potpiše i sliku koju nije snimio. Standard proveru opoziva ne zahteva, pa je alati često ne rade sami i treba je uključiti.
 - Pored zvanične liste postoji i starija, privremena lista, koja se više ne dopunjuje. Isti fajl zato može u dva alata da dobije različit ishod.
 - Potpis od poverenja kaže ko je potpisao, a ne da je prizor istinit: potpisana fotografija može da prikazuje ekran sa generisanom slikom.
-- Na zvaničnoj listi C2PA bilo je 24. 12. 2026. ukupno 38 sertifikata.

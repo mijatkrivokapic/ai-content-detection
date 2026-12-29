@@ -9,7 +9,7 @@ izvor: NIST SP 800-101 Rev. 1, Guidelines on Mobile Device Forensics, 2014, reč
 Lanac čuvanja dokaza je zapis koji prati primerak od prijema do arhiviranja i za svaki korak beleži ko je primerak preuzeo ili obradio, kada, kojim postupkom i zašto, uz kriptografski heš izvornog fajla kojim se dokazuje da je ispitivan baš taj, nepromenjen primerak.
 
 ## Jednostavan primer
-Zapisnik sa turnira predaje se u zapečaćenoj koverti. Na koverti piše ko ju je zapečatio, a svako ko je otvori dopisuje ime, vreme i razlog. Kada igrač ospori ishod, sudija može da pokaže da je prebrojavao baš predati zapisnik i kroz čije je ruke on prošao.
+Zapisnik sa takmičenja predaje se u zapečaćenoj koverti. Na koverti piše ko ju je zapečatio, a svako ko je otvori dopisuje ime, vreme i razlog. Kada igrač ospori ishod, sudija može da pokaže da je prebrojavao baš predati zapisnik i kroz čije je ruke on prošao.
 
 ## Primer
 Fotografija naloga „svedok“ po prijemu dobija heš SHA-256 i čuva se kao izvorni fajl koji niko ne menja, a sve provere rade nad kopijom. U zapis se upisuju ime urednika, vreme, naziv i verzija alata, prag i nalaz. Kada „svedok“ posle tri nedelje tvrdi da je agencija sama ubacila žig u njegovu fotografiju, redakcija pokazuje heš fajla iz trenutka prijema i ponavlja proveru istom verzijom alata.

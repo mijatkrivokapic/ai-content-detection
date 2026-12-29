@@ -22,6 +22,4 @@ Agencija Vidik svakog prvog u mesecu ispituje detektor fotografija B na [[Kontro
 ## Napomene
 - Zastarevanje se vidi samo merenjem. Bez kontrolnog skupa detektor i dalje daje uredne ocene i niko ne primećuje da više ne vrede.
 - Chandra i dr. mere otvorene detektore na lažnom sadržaju koji je kružio 2024. godine. Površina ispod ROC krive (AUC) manja je nego na ranijim skupovima za 50% kod videa, 48% kod zvuka i 45% kod slika.
-- Ren i dr. (arXiv:2602.07814, 2026) navode da najbolji otvoreni detektor slika ima prosečnu tačnost 75%, a na najnovijim komercijalnim generatorima 35–42%.
-- Detektor glasa AASIST imao je 2022. na skupu ASVspoof 2019 jednaku stopu grešaka (EER) 0,83%. Isti model na tabeli Podonos iz oktobra 2026. ima tačnost 48%, koliko i slučajno pogađanje.
 - U mašinskom učenju se za promenu odnosa ulaza i oznake kroz vreme koristi širi pojam concept drift.
